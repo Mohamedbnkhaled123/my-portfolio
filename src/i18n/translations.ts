@@ -59,10 +59,6 @@ export type Dictionary = {
     otherProjectsTitle: string;
     spiderMath: FlagshipProjectTranslation;
     shoPRO: FlagshipProjectTranslation;
-    personalPortfolio: {
-      title: string;
-      description: string;
-    };
     parisClinic: {
       title: string;
       description: string;
@@ -199,10 +195,6 @@ Core Technical Expertise:
         frontendRepoBtn: "Frontend Code",
         backendRepoBtn: "Backend Code"
       },
-      personalPortfolio: {
-        title: "Personal Developer Portfolio & Brand Platform",
-        description: "Built a personal portfolio embodying the core USP: pairing high-end, responsive UI/UX with strict performance benchmarks, structured JSON-LD semantic schemas for SEO/GEO/AEO indexing, and Next.js 15 Server Components."
-      },
       parisClinic: {
         title: "Paris Clinic System — Patient Booking Platform",
         description: "A real-world management system for an active dental clinic to automate reservations and eliminate front-desk bottlenecks, featuring Cloud Firestore onSnapshot listeners and atomic transactions to prevent double-booking."
@@ -336,10 +328,6 @@ Core Technical Expertise:
         sourceCodeBtn: "كود المشروع على GitHub",
         frontendRepoBtn: "كود الواجهة الأمامية",
         backendRepoBtn: "كود الواجهة الخلفية"
-      },
-      personalPortfolio: {
-        title: "الموقع والمنصة الرقمية الشخصية",
-        description: "منصة وبورتفوليو رقمي يجسد القيمة الفريدة: تصميم واجهات مستخدم فائقة الاستجابة مع بنية Next.js 15 Server Components فائقة السرعة وهيكلية بيانات JSON-LD متوافقة مع محركات البحث وأنظمة الذكاء الاصطناعي (SEO / GEO / AEO)."
       },
       parisClinic: {
         title: "نظام عيادة باريس — منصة حجز المرضى",

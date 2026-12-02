@@ -511,12 +511,6 @@ export const Projects: React.FC = () => {
 
   const projectsData: ProjectData[] = [
     {
-      key: 'personalPortfolio',
-      tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'JSON-LD'],
-      githubUrl: 'https://github.com/Mohamedbnkhaled123/my-portfolio',
-      liveUrl: 'https://mohamedkhaled-dev-portfolio.vercel.app',
-    },
-    {
       key: 'parisClinic',
       tech: ['React', 'Firebase', 'Tailwind CSS', 'Cloud Firestore'],
       githubUrl: 'https://github.com/Mohamedbnkhaled123/react-firebase-clinic-system',
