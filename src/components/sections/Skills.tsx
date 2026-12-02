@@ -3,7 +3,7 @@
 import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { RevealCard } from '../RevealCard';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { SiReact, SiNextdotjs, SiTypescript, SiFirebase, SiJavascript, SiHtml5, SiAngular, SiNodedotjs, SiMongodb, SiExpress } from 'react-icons/si';
 import { FaCss3Alt, FaGitAlt } from 'react-icons/fa';
 
@@ -287,7 +287,7 @@ const SkillCard = ({ skill, isActive, onClick, isDark }: { skill: SkillData; isA
         {/* ═══ LIQUID SWIRL — fills entire card when active ═══ */}
         <AnimatePresence>
           {isActive && (
-            <motion.div
+            <m.div
               className="absolute inset-0 pointer-events-none overflow-hidden rounded-xl"
               style={{ zIndex: 5 }}
               initial={{ opacity: 0 }}
@@ -303,7 +303,7 @@ const SkillCard = ({ skill, isActive, onClick, isDark }: { skill: SkillData; isA
               {/* Glowing High-Tech Border (Containment Field) 
                   Using ONLY boxShadow ensures it mathematically perfectly wraps the rounded corners 
                   without any border-box or 1px inset SVG clipping bugs. */}
-              <motion.div
+              <m.div
                 className="absolute inset-0 rounded-xl pointer-events-none z-[20]"
                 style={{ 
                   boxShadow: `inset 0 0 0 1px ${c}, 0 0 25px ${c}88, inset 0 0 15px ${c}66` 
@@ -311,7 +311,7 @@ const SkillCard = ({ skill, isActive, onClick, isDark }: { skill: SkillData; isA
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
               />
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -327,7 +327,7 @@ const SkillCard = ({ skill, isActive, onClick, isDark }: { skill: SkillData; isA
           }}
         >
           {/* Icon — completely fluid relative to card size */}
-          <motion.div
+          <m.div
             whileHover={{ scale: 1.15 }}
             animate={isFlashing ? { scale: 1.3 } : isActive ? { scale: 1.15 } : { scale: 1 }}
             transition={{ type: 'spring', stiffness: 400, damping: 15 }}
@@ -335,13 +335,14 @@ const SkillCard = ({ skill, isActive, onClick, isDark }: { skill: SkillData; isA
             className="group-hover/skill:drop-shadow-[0_0_8px_var(--accent-cyan)] transition-all duration-300 flex items-center justify-center"
           >
             <skill.Icon
+              aria-label={skill.name}
               style={{ 
                 width: '22.22cqw', 
                 height: '22.22cqw',
                 color: skill.color !== 'var(--text-primary)' ? skill.color : undefined 
               }}
             />
-          </motion.div>
+          </m.div>
 
           {/* Skill Name — font size fluidly bound to card width */}
           <h3
@@ -405,7 +406,7 @@ export const Skills: React.FC = () => {
           </h2>
         </div>
 
-        <motion.div
+        <m.div
           className="flex flex-wrap justify-center gap-3 min-[426px]:gap-4 md:gap-6"
           variants={containerVariants}
           initial="hidden"
@@ -413,7 +414,7 @@ export const Skills: React.FC = () => {
           viewport={{ once: true, margin: '-50px' }}
         >
           {coreSkills.map((skill, idx) => (
-            <motion.div
+            <m.div
               key={idx}
               variants={itemVariants}
               className="w-[calc(50%-0.375rem)] min-[321px]:w-[calc(33.333%-0.5rem)] min-[426px]:w-[calc(25%-0.75rem)] md:w-[calc(25%-1.125rem)] aspect-square transition-all duration-300"
@@ -425,9 +426,9 @@ export const Skills: React.FC = () => {
                 isActive={activeSkillIdx === idx}
                 onClick={() => setActiveSkillIdx(activeSkillIdx === idx ? null : idx)}
               />
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

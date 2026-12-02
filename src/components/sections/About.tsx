@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { useAppStore } from '../../store/useAppStore';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 import { RevealCard } from '../RevealCard';
 import aboutImg from '../../assets/about-image.png';
@@ -34,11 +34,11 @@ const AnimatedAboutBadge: React.FC<{
         >
           {/* Unified ✧ Star Engine */}
           <div className="relative flex items-center justify-center" style={{ width: 18, height: 18 }}>
-            <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: cycleDuration, ease: "easeInOut", repeat: Infinity }} className="relative z-10">
+            <m.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: cycleDuration, ease: "easeInOut", repeat: Infinity }} className="relative z-10">
               <Sparkle className="w-4 h-4 text-[#007A7C] dark:text-[#00FBFF]" />
-            </motion.div>
-            <motion.span className={`absolute ${twinStarClass}`} animate={{ opacity: [0, 0, 1, 0], x: [0, 0, 9, 9], y: [0, 0, -9, -9] }} transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}>✦</motion.span>
-            <motion.span className={`absolute ${twinStarClass}`} animate={{ opacity: [0, 0, 1, 0], x: [0, 0, -9, -9], y: [0, 0, 9, 9] }} transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}>✧</motion.span>
+            </m.div>
+            <m.span className={`absolute ${twinStarClass}`} animate={{ opacity: [0, 0, 1, 0], x: [0, 0, 9, 9], y: [0, 0, -9, -9] }} transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}>✦</m.span>
+            <m.span className={`absolute ${twinStarClass}`} animate={{ opacity: [0, 0, 1, 0], x: [0, 0, -9, -9], y: [0, 0, 9, 9] }} transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}>✧</m.span>
           </div>
           <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wide">
             {t('about.title')}
@@ -147,7 +147,7 @@ export const About: React.FC = () => {
 
               {/* Direction-Aware Shimmer Sweep */}
               {isShimmering && (
-                <motion.div
+                <m.div
                   className="absolute inset-0 z-20 pointer-events-none"
                   initial={{ x: isRtl ? '100%' : '-100%' }}
                   animate={{ x: isRtl ? '-100%' : '100%' }}

@@ -13,6 +13,7 @@ const cairo = Cairo({
   subsets: ['arabic'],
   variable: '--font-cairo',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -157,6 +158,14 @@ export const viewport: Viewport = {
 const themeInitScript = `
   (function() {
     try {
+      if (typeof window !== 'undefined' && window.trustedTypes && window.trustedTypes.createPolicy && !window.trustedTypes.defaultPolicy) {
+        window.trustedTypes.createPolicy('default', {
+          createHTML: function (s) { return s; },
+          createScriptURL: function (s) { return s; },
+          createScript: function (s) { return s; },
+        });
+      }
+
       var savedTheme = localStorage.getItem('portfolio-theme');
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       var isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
@@ -226,6 +235,7 @@ const jsonLdData = {
 };
 
 import { ClientStoreSync } from '../components/ClientStoreSync';
+import { MotionProvider } from '../components/MotionProvider';
 
 export default function RootLayout({
   children,
@@ -245,7 +255,7 @@ export default function RootLayout({
       </head>
       <body className="bg-background text-primary antialiased min-h-screen flex flex-col justify-between" suppressHydrationWarning>
         <ClientStoreSync />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

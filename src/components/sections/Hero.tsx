@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useAppStore } from '../../store/useAppStore';
-import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, AnimatePresence } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform, useMotionTemplate, AnimatePresence } from 'framer-motion';
 import profileImg from '../../assets/profile.jpg';
 import { RevealInteractive } from '../RevealInteractive';
 import { Typewriter } from '../Typewriter';
@@ -78,10 +78,32 @@ function useOrbitDimensions(): OrbitDimensions {
   const [dims, setDims] = useState<OrbitDimensions>(() => computeDimensions(1024));
 
   useEffect(() => {
-    const update = () => setDims(computeDimensions(window.innerWidth));
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    let rafId: number | null = null;
+    const applyUpdate = () => {
+      rafId = null;
+      const next = computeDimensions(window.innerWidth);
+      setDims((prev) =>
+        prev.profileSize === next.profileSize &&
+        prev.orbitRadius === next.orbitRadius &&
+        prev.containerSize === next.containerSize &&
+        prev.isSideBySide === next.isSideBySide
+          ? prev
+          : next
+      );
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(applyUpdate);
+      }
+    };
+
+    applyUpdate();
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return dims;
@@ -168,7 +190,7 @@ const OrbitSlot: React.FC<{
   const y = useTransform(repulsionSpring, (v: number) => cy + v * Math.sin(angle) * pushDist);
 
   return (
-    <motion.div
+    <m.div
       suppressHydrationWarning
       className="absolute"
       style={{ left: '50%', top: '50%', x, y, zIndex: 30 }}
@@ -176,7 +198,7 @@ const OrbitSlot: React.FC<{
       <div style={{ transform: 'translate(-50%, -50%)' }}>
         {children}
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -231,35 +253,32 @@ const StaticOrbitIcon: React.FC<{
   };
 
   return (
-    <motion.div
+    <m.div
       className="cursor-pointer z-30 outline-none"
       style={{ outline: 'none', WebkitTapHighlightColor: 'transparent' }}
       onClick={handleIconClick}
       onHoverStart={() => !isClicked && setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
-      {/* Vertical float — amplitude calibrated to prevent profile overlap */}
-      <motion.div
-        animate={{ y: [0, -floatAmplitude, 0] }}
-        transition={{
-          duration: 3 + index * 0.2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: index * 0.3,
-        }}
+      {/* Vertical float — GPU-composited CSS animation (zero JS RAF overhead) */}
+      <div
+        className="animate-float-icon"
+        style={{
+          '--float-dist': `${-floatAmplitude}px`,
+          '--duration': `${3 + index * 0.2}s`,
+          '--delay': `${index * 0.3}s`,
+        } as React.CSSProperties}
       >
-        <motion.div
+        <m.div
           suppressHydrationWarning
           animate={{
             scale: isClicked ? 1.2 : isHovered ? 1.08 : 1,
-            boxShadow: getBoxShadow(),
           }}
           transition={{
             scale: { type: 'spring', stiffness: 400, damping: 20 },
-            boxShadow: { duration: isClicked || isBorderRevealed || isHovered ? 0.2 : 0.5, ease: 'easeOut' }
           }}
-          className="relative bg-card/60 backdrop-blur-xl overflow-hidden rounded-xl sm:rounded-2xl flex items-center justify-center group/icon outline-none select-none transition-all duration-300 ease-in-out"
-          style={{ outline: 'none', padding: iconPadding }}
+          className="relative bg-card/60 backdrop-blur-xl overflow-hidden rounded-xl sm:rounded-2xl flex items-center justify-center group/icon outline-none select-none transition-shadow duration-300 ease-in-out"
+          style={{ outline: 'none', padding: iconPadding, boxShadow: getBoxShadow() }}
         >
           <item.Icon
             aria-label={item.name}
@@ -278,7 +297,7 @@ const StaticOrbitIcon: React.FC<{
           {/* Click flash burst — radial brand-color expansion */}
           <AnimatePresence>
             {isClicked && (
-              <motion.div
+              <m.div
                 className="absolute inset-0 rounded-xl sm:rounded-2xl pointer-events-none"
                 style={{ background: `radial-gradient(circle, ${glowHex}44 0%, transparent 70%)` }}
                 initial={{ opacity: 0.8, scale: 1 }}
@@ -288,9 +307,9 @@ const StaticOrbitIcon: React.FC<{
               />
             )}
           </AnimatePresence>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </m.div>
+      </div>
+    </m.div>
   );
 };
 
@@ -516,7 +535,7 @@ export const Hero: React.FC = () => {
 
               {/* SECONDARY CTA */}
               <RevealInteractive radiusClass="rounded-lg" className="flex-1 min-w-0 md:flex-none md:w-40 h-8 min-[425px]:h-10 md:h-12 light-teal-spotlight">
-                <motion.button
+                <m.button
                   onClick={() => {
                     playClickSound();
                     fireContactPulse();
@@ -527,14 +546,14 @@ export const Hero: React.FC = () => {
                   whileTap={{ scale: 0.95 }}
                   className="relative overflow-hidden w-full h-full bg-transparent border-2 border-black/10 dark:border-white/10 text-accent-cyan rounded-lg font-bold flex items-center justify-center transition-all hover:bg-accent-cyan/10 hover:border-accent-cyan hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] cursor-pointer text-[9px] min-[425px]:text-[11px] sm:text-xs md:text-base whitespace-nowrap px-1"
                 >
-                  <motion.div
+                  <m.div
                     className="absolute inset-0 bg-[#00FBFF] pointer-events-none"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: isGlowFlash ? 0.2 : 0 }}
                     transition={{ duration: 0.8, ease: 'easeOut' }}
                   />
                   <span className="relative z-10">{t('hero.contactMe')}</span>
-                </motion.button>
+                </m.button>
               </RevealInteractive>
             </div>
           </div>
@@ -544,7 +563,7 @@ export const Hero: React.FC = () => {
                Max-width prevents overflow into text column. */}
           <div className={`col-span-12 ${isSideBySide ? 'min-[321px]:col-span-5' : ''} lg:col-span-5 flex flex-col justify-center items-center z-10 w-full min-w-0 relative overflow-visible`}>
 
-            <motion.div
+            <m.div
               ref={containerRef}
               suppressHydrationWarning
               className="relative flex items-center justify-center"
@@ -558,7 +577,7 @@ export const Hero: React.FC = () => {
               onMouseLeave={handleContainerMouseLeave}
             >
               {/* Outer Glow Ring — Cyber-Noir ambient emission */}
-              <motion.div
+              <m.div
                 suppressHydrationWarning
                 className="absolute rounded-full blur-xl z-0 pointer-events-none"
                 style={{
@@ -596,7 +615,7 @@ export const Hero: React.FC = () => {
                    We apply WebKit specific fixes (translateZ(0), isolation, and mask-image)
                    to guarantee the clip path holds during the grayscale 
                    filter transition and scaling transforms. */}
-              <motion.div
+              <m.div
                 ref={imageRef}
                 onMouseMove={handleImageMouseMove}
                 onClick={handleAssemblyClick}
@@ -615,7 +634,7 @@ export const Hero: React.FC = () => {
                 }}
               >
                 {/* Border Reveal Layer */}
-                <motion.div
+                <m.div
                   className={`absolute inset-0 rounded-full z-0 transition-opacity duration-300 ${isPulsing ? 'opacity-0' : 'opacity-0 group-hover/profile:opacity-100'}`}
                   style={{
                     background: 'var(--gradient-border)',
@@ -626,7 +645,7 @@ export const Hero: React.FC = () => {
                 
 
                 {/* Border Pulse Layer */}
-                <motion.div
+                <m.div
                   className="absolute inset-0 rounded-full z-0 pointer-events-none"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: isPulsing ? 1 : 0 }}
@@ -647,13 +666,14 @@ export const Hero: React.FC = () => {
                     fill
                     sizes="(max-width: 768px) 150px, 250px"
                     priority
+                    fetchPriority="high"
                     className="object-cover grayscale-[10%] group-hover/profile:grayscale-0 transition-colors duration-700 rounded-full"
                     draggable={false}
                   />
                 </div>
-              </motion.div>
+              </m.div>
 
-            </motion.div>
+            </m.div>
 
           </div>
         </div>

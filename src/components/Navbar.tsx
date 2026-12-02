@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useAppStore } from '../store/useAppStore';
 import { Menu, X, Download } from 'lucide-react';
 import { RevealInteractive } from './RevealInteractive';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { HeaderControls } from './HeaderControls';
 
 interface NavItem {
@@ -43,33 +43,62 @@ export const Navbar: React.FC = () => {
     }
   }, []);
 
-  // Robust Scrollspy to dynamically highlight the currently visible section using viewport coordinates
+  // Zero-reflow Scrollspy using IntersectionObserver
   useEffect(() => {
-    const handleScroll = () => {
-      const sectionIds = ['hero', 'about', 'skills', 'experience', 'projects', 'education', 'contact'];
+    const sectionIds = ['hero', 'about', 'skills', 'experience', 'projects', 'education', 'contact'];
+    const visibleRatios = new Map<string, number>();
 
-      // Bottom of page detection
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
-        setActiveSection('contact');
-        return;
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
 
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sectionIds[i]);
-        if (section) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 200) {
-            setActiveSection(sectionIds[i]);
-            return;
+        let bestId = '';
+        let bestRatio = 0;
+        for (const id of sectionIds) {
+          const ratio = visibleRatios.get(id) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
           }
         }
+        if (bestId) {
+          setActiveSection(bestId);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: [0, 0.1, 0.25, 0.5],
       }
-      setActiveSection('hero');
+    );
+
+    const observed = new Set<Element>();
+    const observeAll = () => {
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !observed.has(el)) {
+          observer.observe(el);
+          observed.add(el);
+        }
+      });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    observeAll();
+
+    // Re-check once dynamically imported sections mount
+    const mutationObserver = new MutationObserver(() => {
+      observeAll();
+      if (observed.size >= sectionIds.length) {
+        mutationObserver.disconnect();
+      }
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
   }, []);
 
   const handleNavClick = (id: string) => {
@@ -110,8 +139,8 @@ export const Navbar: React.FC = () => {
           
           {/* ═══ LOGO ═══ */}
           <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => handleNavClick('hero')}>
-            <Image src="/Light-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left dark:hidden block" priority />
-            <Image src="/night-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left hidden dark:block" priority />
+            <Image src="/Light-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left dark:hidden block" />
+            <Image src="/night-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left hidden dark:block" />
           </div>
 
           {/* ═══ DESKTOP NAV LINKS — visible from md (768px) ═══ */}
@@ -192,11 +221,11 @@ export const Navbar: React.FC = () => {
       {/* ═══ COLLAPSED MENU DROPDOWN (Animated) ═══ */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+          <m.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="md:hidden bg-background border-b border-white/5 overflow-hidden"
           >
             <div className="px-6 pt-2 pb-5 space-y-2">
@@ -231,7 +260,7 @@ export const Navbar: React.FC = () => {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </nav>

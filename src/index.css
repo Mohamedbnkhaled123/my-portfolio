@@ -195,25 +195,6 @@
   }
 }
 
-/* ═══════════════════════════════════════════════════
-   CYBER-SHIMMER KEYFRAME ENGINE
-   Smoothly oscillates background-position across a
-   mirrored C→V→M→V→C gradient for seamless looping.
-   ═══════════════════════════════════════════════════ */
-@keyframes cyber-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
 @layer utilities {
   .glass-card {
     @apply bg-card backdrop-blur-lg border border-slate-200 dark:border-white/10 shadow-slate-200/50 shadow-md dark:shadow-none dark:shadow-lg rounded-xl transition-all duration-300 relative overflow-hidden z-10;
@@ -226,8 +207,6 @@
     padding: 1px;
     border-radius: inherit;
     background: var(--gradient-border);
-    background-size: 200% auto;
-    animation: cyber-shimmer 8s linear infinite;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -246,24 +225,20 @@
   }
 
   /* ═══════════════════════════════════════════════════
-     SHIMMER-ENABLED GRADIENT BACKGROUNDS
+     GRADIENT BACKGROUNDS
      Used by buttons, dividers, and accent blocks.
      ═══════════════════════════════════════════════════ */
   .bg-premium-gradient {
     background-image: var(--gradient-primary);
-    background-size: 200% auto;
-    animation: cyber-shimmer 8s linear infinite;
   }
 
   /* ═══════════════════════════════════════════════════
-     SHIMMER-ENABLED GRADIENT TEXT
+     GRADIENT TEXT
      Used by headings and highlighted text only.
      Body/paragraph text remains off-white/slate.
      ═══════════════════════════════════════════════════ */
   .text-premium-gradient {
     background-image: var(--gradient-primary);
-    background-size: 200% auto;
-    animation: cyber-shimmer 8s linear infinite;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

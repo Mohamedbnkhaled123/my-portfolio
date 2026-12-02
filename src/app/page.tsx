@@ -1,13 +1,15 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
-import { Skills } from '@/components/sections/Skills';
-import { Experience } from '@/components/sections/Experience';
-import { Projects } from '@/components/sections/Projects';
-import { Education } from '@/components/sections/Education';
-import { Contact } from '@/components/sections/Contact';
 import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/sections/Footer';
+
+const About = dynamic(() => import('@/components/sections/About').then((m) => m.About));
+const Skills = dynamic(() => import('@/components/sections/Skills').then((m) => m.Skills));
+const Experience = dynamic(() => import('@/components/sections/Experience').then((m) => m.Experience));
+const Projects = dynamic(() => import('@/components/sections/Projects').then((m) => m.Projects));
+const Education = dynamic(() => import('@/components/sections/Education').then((m) => m.Education));
+const Contact = dynamic(() => import('@/components/sections/Contact').then((m) => m.Contact));
+const Footer = dynamic(() => import('@/components/sections/Footer').then((m) => m.Footer));
 
 export default function HomePage() {
   return (

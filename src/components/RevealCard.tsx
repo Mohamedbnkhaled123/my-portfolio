@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
+import { registerRevealElement } from '../utils/revealCoordinator';
 
 interface RevealCardProps {
   children: React.ReactNode;
@@ -19,14 +20,13 @@ export const RevealCard: React.FC<RevealCardProps> = ({
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isClicked, setIsClicked] = useState(false);
-  
-  const hasHover = typeof window !== 'undefined' ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : false;
+  const hasHoverRef = useRef(false);
 
   // ═══════════════════════════════════════════════════
   // ORIGINAL: Fast mouse tracking inside element
   // ═══════════════════════════════════════════════════
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!hasHover || !cardRef.current) return;
+    if (!hasHoverRef.current || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -44,79 +44,16 @@ export const RevealCard: React.FC<RevealCardProps> = ({
   };
 
   // ═══════════════════════════════════════════════════
-  // NEW: Proximity detection — smooth pre-hover glow
-  // Only controls --proximity (0→1). Does NOT touch
-  // mouse tracking speed. Sets --mouse-x/y to nearest
-  // edge point ONLY when mouse is outside the element.
+  // SHARED COORDINATOR: Batched proximity detection
+  // Avoids per-card mousemove listeners and forced reflows.
   // ═══════════════════════════════════════════════════
   useEffect(() => {
-    if (!hasHover) return;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    hasHoverRef.current = canHover;
+    if (!canHover || !cardRef.current) return;
 
-    let rafId: number | null = null;
-    let targetProximity = 0;
-    let currentProximity = 0;
-    let isAnimating = false;
-
-    const startAnimating = () => {
-      if (isAnimating) return;
-      isAnimating = true;
-      const animate = () => {
-        if (cardRef.current) {
-          currentProximity += (targetProximity - currentProximity) * 0.08;
-
-          if (currentProximity > 0.001) {
-            cardRef.current.style.setProperty('--proximity', currentProximity.toFixed(4));
-            rafId = requestAnimationFrame(animate);
-          } else {
-            currentProximity = 0;
-            cardRef.current.style.setProperty('--proximity', '0');
-            isAnimating = false;
-            rafId = null;
-          }
-        } else {
-          isAnimating = false;
-          rafId = null;
-        }
-      };
-      rafId = requestAnimationFrame(animate);
-    };
-
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const width = rect.width;
-      const height = rect.height;
-
-      // Signed distance to element edge (0 = inside)
-      const dx = Math.max(0, -x, x - width);
-      const dy = Math.max(0, -y, y - height);
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      const maxDist = 80; // Activation radius in px
-      targetProximity = dist === 0 ? 1 : Math.max(0, 1 - dist / maxDist);
-
-      // Performance Optimization: Don't start loop if strictly outside activation zone
-      if (targetProximity === 0 && currentProximity < 0.001) return;
-
-      // Set mouse position exactly to cursor (no clamping) to cast a realistic external light source
-      if (dist > 0 && targetProximity > 0) {
-        cardRef.current.style.setProperty('--mouse-x', `${x}px`);
-        cardRef.current.style.setProperty('--mouse-y', `${y}px`);
-      }
-
-      // Start animation loop on-demand
-      startAnimating();
-    };
-
-    window.addEventListener('mousemove', handleGlobalMouseMove, { passive: true });
-
-    return () => {
-      window.removeEventListener('mousemove', handleGlobalMouseMove);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, [hasHover]);
+    return registerRevealElement(cardRef.current, 80);
+  }, []);
 
   const handleClick = () => {
     setIsClicked(true);
@@ -131,10 +68,8 @@ export const RevealCard: React.FC<RevealCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => {}}
       onMouseLeave={() => {
-        if (hasHover) {
-          if (cardRef.current) {
-            cardRef.current.style.setProperty('--proximity-peak', '1');
-          }
+        if (hasHoverRef.current && cardRef.current) {
+          cardRef.current.style.setProperty('--proximity-peak', '1');
         }
       }}
       onClick={handleClick}
@@ -152,8 +87,6 @@ export const RevealCard: React.FC<RevealCardProps> = ({
             opacity: 'calc(var(--reveal-hover-opacity, 0.65) * var(--proximity-peak, 1))',
             filter: 'brightness(var(--proximity-peak, 1))',
             background: 'var(--card-glow-border, var(--gradient-border))',
-            backgroundSize: '200% auto',
-            animation: 'cyber-shimmer 8s linear infinite',
             maskImage: `radial-gradient(var(--reveal-radius, 80px) circle at var(--mouse-x) var(--mouse-y), white, transparent)`,
             WebkitMaskImage: `radial-gradient(var(--reveal-radius, 80px) circle at var(--mouse-x) var(--mouse-y), white, transparent)`,
           }}
@@ -166,8 +99,6 @@ export const RevealCard: React.FC<RevealCardProps> = ({
         style={{
           opacity: isPulseActive ? 1 : 0,
           background: 'var(--card-glow-border, var(--gradient-border))',
-          backgroundSize: '200% auto',
-          animation: 'cyber-shimmer 8s linear infinite',
           zIndex: -2,
           transition: isPulseActive ? 'opacity 0.1s ease-out' : 'opacity 1s ease-out',
         }}

@@ -5,7 +5,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { RevealCard } from '../RevealCard';
 import { Mail, Phone, Sparkles, ArrowUpRight, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { playClickSound } from '../../utils/sounds';
 import { RevealInteractive } from '../RevealInteractive';
 
@@ -102,7 +102,7 @@ export const Contact: React.FC = () => {
               className="relative z-10 flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-transparent outline-none transition-all duration-300 group"
             >
               {/* Glow Flash Overlay */}
-              <motion.div
+              <m.div
                 className="absolute inset-0 rounded-full bg-premium-gradient pointer-events-none"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: isGlowFlash ? 0.3 : 0 }}
@@ -129,7 +129,7 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Contact Grid */}
-        <motion.div
+        <m.div
           id="contact-channels"
           className="grid grid-cols-1 sm:grid-cols-2 gap-5"
           variants={containerVariants}
@@ -138,7 +138,7 @@ export const Contact: React.FC = () => {
           viewport={{ once: true, margin: '-50px' }}
         >
           {contacts.map((contact, idx) => (
-            <motion.a
+            <m.a
               key={idx}
               href={contact.href}
               target={contact.blank ? '_blank' : '_self'}
@@ -147,7 +147,7 @@ export const Contact: React.FC = () => {
               variants={itemVariants}
             >
               {/* Pulse Wrapper — isolated from the entrance variants above */}
-              <motion.div
+              <m.div
                 animate={
                   alertContactPulse
                     ? {
@@ -192,13 +192,13 @@ export const Contact: React.FC = () => {
                   </div>
                 </div>
               </RevealCard>
-              </motion.div>
-            </motion.a>
+              </m.div>
+            </m.a>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Bottom CTA — Location Button */}
-        <motion.div
+        <m.div
           className="mt-14 text-center flex justify-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -218,19 +218,19 @@ export const Contact: React.FC = () => {
               onMouseLeave={() => {}}
               className="relative z-10 flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-transparent outline-none transition-all duration-300 group cursor-pointer"
             >
-              <motion.div
+              <m.div
                 animate={{ y: [0, -4, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 className="z-10 flex items-center justify-center"
               >
                 <MapPin className="w-4 h-4 text-accent transition-colors duration-300 group-hover:text-accent-cyan" />
-              </motion.div>
+              </m.div>
               <span className="z-10 text-sm font-semibold text-secondary group-hover:text-accent-cyan transition-colors duration-300">{isRtl ? 'القاهرة، مصر' : 'Cairo, Egypt'}</span>
               
               {/* Click Pulse Ripple */}
               <AnimatePresence>
                 {isLocationClicked && (
-                  <motion.div
+                  <m.div
                     className="absolute inset-0 rounded-full pointer-events-none"
                     style={{ background: `radial-gradient(circle, rgba(0,251,255,0.3) 0%, transparent 70%)` }}
                     initial={{ opacity: 0.8, scale: 0.8 }}
@@ -242,7 +242,7 @@ export const Contact: React.FC = () => {
               </AnimatePresence>
             </button>
           </RevealInteractive>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

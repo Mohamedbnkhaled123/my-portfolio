@@ -1,5 +1,22 @@
 export type Language = 'en' | 'ar';
 
+export type FlagshipProjectTranslation = {
+  title: string;
+  description: string;
+  highlightsTitle: string;
+  highlight1Title: string;
+  highlight1Desc: string;
+  highlight2Title: string;
+  highlight2Desc: string;
+  highlight3Title: string;
+  highlight3Desc: string;
+  ctaQuote: string;
+  liveDemoBtn: string;
+  sourceCodeBtn: string;
+  frontendRepoBtn: string;
+  backendRepoBtn: string;
+};
+
 export type Dictionary = {
   nav: {
     home: string;
@@ -40,22 +57,8 @@ export type Dictionary = {
     title: string;
     flagshipBadge: string;
     otherProjectsTitle: string;
-    shoPRO: {
-      title: string;
-      description: string;
-      highlightsTitle: string;
-      highlight1Title: string;
-      highlight1Desc: string;
-      highlight2Title: string;
-      highlight2Desc: string;
-      highlight3Title: string;
-      highlight3Desc: string;
-      ctaQuote: string;
-      liveDemoBtn: string;
-      sourceCodeBtn: string;
-      frontendRepoBtn: string;
-      backendRepoBtn: string;
-    };
+    spiderMath: FlagshipProjectTranslation;
+    shoPRO: FlagshipProjectTranslation;
     personalPortfolio: {
       title: string;
       description: string;
@@ -164,6 +167,22 @@ Core Technical Expertise:
       title: "Featured Projects",
       flagshipBadge: "Flagship Enterprise Project",
       otherProjectsTitle: "Other Production Projects",
+      spiderMath: {
+        title: "Spider Math — Multi-Curriculum Mathematics LMS",
+        description: "Production multi-curriculum mathematics LMS engineered for Eng. Heba Abdelwahab (Heba Ayad) to consolidate Egyptian, Gulf, IGCSE, and American Diploma operations from 20+ fragmented WhatsApp groups and spreadsheets into a single automated platform. Eliminates manual quiz authoring bottlenecks, content piracy exposure, repetitive parent status inquiries, and online exam integrity risks while capturing #1 Google search ranking for \"Spider Math\".",
+        highlightsTitle: "Core Highlights & Architectural Decisions",
+        highlight1Title: "Multi-Curriculum LMS & DRM Protection",
+        highlight1Desc: "Unified multi-track curriculum delivery with DRM-protected video streaming (5-second watch-progress tracking) and a custom PDF.js Canvas reader featuring dynamic per-student watermarking, conditional print locking, continuous scroll, and pinch-to-zoom.",
+        highlight2Title: "AI Assessment Studio & Math Tooling",
+        highlight2Desc: "Streamlines math exam authoring via a Google Gemini AI extraction pipeline (PDF/image to structured questions), a live-rendering KaTeX visual math keyboard, and a CSP-isolated Desmos Graphing Calculator modal for SAT, EST, and ACT assessments.",
+        highlight3Title: "Parent Portal, Integrity & Organic Growth",
+        highlight3Desc: "Self-service Parent Portal for real-time grades and lecture tracking alongside server-side exam timers, rapid-submission anomaly flagging, and device-bound session approval. Paired with XP gamification, a live Honor Board, and Angular SSR/SSG ranking #1 on Google.",
+        ctaQuote: "Engineered to solve real-world EdTech operational bottlenecks: DRM content security, AI-assisted math authoring, anti-cheating enforcement, and SSR search visibility. Inspect the Frontend and Backend repositories on GitHub.",
+        liveDemoBtn: "Live Platform",
+        sourceCodeBtn: "GitHub Code",
+        frontendRepoBtn: "Frontend Code",
+        backendRepoBtn: "Backend Code"
+      },
       shoPRO: {
         title: "shoPRO — Enterprise Full-Stack E-Commerce Ecosystem",
         description: "A production-grade e-commerce platform engineered to maximize conversion rates and eliminate cart abandonment while providing businesses with deep operational and financial intelligence. Built from the ground up to solve real-world retail scaling challenges, it features an intelligent hybrid guest-to-cloud cart synchronization system, native bilingual localization (Arabic & English) with silky 3D view transitions, a dynamic coupon promotion engine, and an executive Business Intelligence dashboard providing real-time financial trajectory and inventory metrics.",
@@ -286,6 +305,22 @@ Core Technical Expertise:
       title: "أبرز المشاريع",
       flagshipBadge: "المشروع الريادي للمؤسسات",
       otherProjectsTitle: "مشاريع برمجية أخرى",
+      spiderMath: {
+        title: "منصة Spider Math — نظام إدارة تعلم رياضيات متعدد المناهج",
+        description: "منصة تعليمية إنتاجية متكاملة لإدارة تعلم الرياضيات بُنيت للمهندسة هبة عبدالوهاب (هبة عياد) لاستبدال الإدارة اليدوية الموزعة عبر أكثر من 20 مجموعة واتساب وجداول بيانات بمنصة موحدة ومؤتمتة لمناهج التعليم المصري والخليجي وIGCSE والدبلومة الأمريكية. تعالج المنصة مخاطر تسريب المحتوى، صعوبة إعداد اختبارات الرياضيات، استفسارات أولياء الأمور المتكررة، ونزاهة الامتحانات الإلكترونية، مع تحقيق المركز الأول في بحث جوجل لكلمة Spider Math.",
+        highlightsTitle: "أبرز الحلول الهندسية والقرارات المعمارية",
+        highlight1Title: "إدارة متعددة المناهج وحماية المحتوى (DRM)",
+        highlight1Desc: "بث فيديو محمي بنظام DRM مع تتبع تقدم المشاهدة كل 5 ثوانٍ، وقارئ PDF.js مخصص على Canvas بعلامة مائية ديناميكية لكل طالب، وقفل مشروط للطباعة، وتمرير مستمر وتكبير باللمس.",
+        highlight2Title: "استوديو التقييم بالذكاء الاصطناعي وأدوات الرياضيات",
+        highlight2Desc: "مسار استخراج أسئلة بـ Google Gemini AI لتحويل ملفات PDF والصور إلى أسئلة رياضية مهيكلة، ولوحة مفاتيح رياضية بصرية بـ KaTeX مع معاينة فورية، وحاسبة Desmos البيانية المعزولة أمنياً (CSP) لاختبارات SAT وEST وACT.",
+        highlight3Title: "بوابة أولياء الأمور ونزاهة الامتحانات وSEO",
+        highlight3Desc: "بوابة ذاتية لحظية لمتابعة الدرجات والحضور، مع مؤقتات خادم للامتحانات، ورصد التسليم السريع غير الطبيعي، وتوثيق الجلسات المرتبط بالجهاز، ونظام تحفيز (XP ولوحة شرف) وتصيير Angular SSR/SSG.",
+        ctaQuote: "مبنية لمعالجة تحديات تشغيلية واقعية في تقنيات التعليم: حماية المحتوى الرقمي، إعداد اختبارات الرياضيات بالذكاء الاصطناعي، ضمان نزاهة التقييم، وتصدر نتائج البحث عبر SSR. استعرض مستودعات الواجهة الأمامية والخلفية على GitHub.",
+        liveDemoBtn: "زيارة المنصة المباشرة",
+        sourceCodeBtn: "كود المشروع على GitHub",
+        frontendRepoBtn: "كود الواجهة الأمامية",
+        backendRepoBtn: "كود الواجهة الخلفية"
+      },
       shoPRO: {
         title: "منصة shoPRO — نظام تجارة إلكترونية متكامل للمؤسسات",
         description: "منصة تجارة إلكترونية متكاملة صُممت لتقديم تجربة تسوق فائقة السرعة ترفع معدلات التحويل وتمنح الشركات تحكماً تشغيلياً ومالياً شاملاً. يتميز المشروع بمعمارية هجينة لإدارة سلة المشتريات تمنع فقدان طلبات الزوار، مع دعم أصيل ثنائي اللغة (العربية والإنجليزية) بحركات انتقال ثلاثية الأبعاد سلسة، ومحرك خصومات وكوبونات تفاعلي، ولوحة تحكم ذكية تقدم رسوماً بيانية وتقارير لحظية للمبيعات وصافي الأرباح.",
