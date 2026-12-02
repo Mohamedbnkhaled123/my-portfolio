@@ -36,12 +36,16 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-slate-950 dark:bg-[#020617] border-t border-slate-200/40 dark:border-white/10 pt-8 sm:pt-14 pb-6 sm:pb-10 overflow-hidden transition-colors duration-300">
+    <footer className="relative bg-slate-950 dark:bg-[#020617] border-t border-slate-200/40 dark:border-white/10 pt-8 sm:pt-14 pb-6 sm:pb-10 overflow-hidden transition-colors duration-300 section-cv">
       {/* Top Accent Gradient Line */}
       <div className="absolute top-0 inset-x-0 w-full h-1 bg-premium-gradient"></div>
 
-      {/* Soft Background Glow Effects */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-gradient-radial from-[var(--glow)] to-transparent opacity-20 blur-3xl pointer-events-none -z-10"></div>
+      {/* Soft Background Glow Effects (pure radial gradient) */}
+      <div
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[720px] h-[240px] opacity-25 pointer-events-none -z-10"
+        style={{ background: 'radial-gradient(ellipse at bottom, var(--glow) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

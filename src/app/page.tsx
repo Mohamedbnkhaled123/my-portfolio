@@ -14,12 +14,24 @@ const Footer = dynamic(() => import('@/components/sections/Footer').then((m) => 
 export default function HomePage() {
   return (
     <div className="min-h-screen relative overflow-x-hidden flex flex-col justify-between">
-      {/* Global Seamless Ambient Glow Layer */}
-      <div className="fixed inset-0 z-[-1] pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-radial from-[var(--glow-magenta)] to-transparent opacity-40 blur-3xl -z-10"></div>
-        <div className="absolute top-1/3 left-0 w-[500px] h-[500px] bg-gradient-radial from-[rgba(6,182,212,0.12)] to-transparent opacity-30 blur-3xl -z-10"></div>
-        <div className="absolute bottom-1/4 right-0 w-[600px] h-[600px] bg-gradient-radial from-[rgba(139,92,246,0.15)] to-transparent opacity-30 blur-3xl -z-10"></div>
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[400px] bg-gradient-radial from-[rgba(139,92,246,0.18)] via-[rgba(6,182,212,0.1)] to-transparent blur-3xl -z-10"></div>
+      {/* Global Seamless Ambient Glow Layer (pure radial gradients, zero blur filter cost) */}
+      <div className="fixed inset-0 z-[-1] pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute -top-24 -right-24 w-[640px] h-[640px] opacity-40"
+          style={{ background: 'radial-gradient(circle, var(--glow-magenta) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute top-1/3 -left-24 w-[640px] h-[640px] opacity-30"
+          style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.16) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-1/4 -right-24 w-[720px] h-[720px] opacity-30"
+          style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[960px] h-[480px] opacity-40"
+          style={{ background: 'radial-gradient(ellipse at bottom, rgba(139,92,246,0.18) 0%, rgba(6,182,212,0.1) 40%, transparent 72%)' }}
+        />
       </div>
 
       <Navbar />

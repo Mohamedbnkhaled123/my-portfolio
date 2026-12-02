@@ -25,7 +25,7 @@ export const Education: React.FC = () => {
   ];
 
   return (
-    <section id="education" className="py-20 bg-card/30 section-fade-edge scroll-mt-24">
+    <section id="education" className="py-20 bg-card/30 section-fade-edge scroll-mt-24 section-cv">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-premium-gradient mb-4 relative inline-block">

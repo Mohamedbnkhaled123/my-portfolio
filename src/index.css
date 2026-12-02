@@ -288,6 +288,11 @@
      backgrounds (bg-card/10, bg-card/30) so they blend
      smoothly into the body instead of a hard cut-off.
      ═══════════════════════════════════════════════════ */
+  .section-cv {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
   .section-fade-edge {
     -webkit-mask-image: linear-gradient(to bottom,
         transparent 0%,
@@ -374,4 +379,43 @@
 .animate-blink {
   animation: blink 0.9s ease-in-out infinite;
   will-change: opacity;
+}
+
+/* ═══ Pure-CSS Twin Star & Pin Bounce (replaces off-screen JS RAF loops) ═══ */
+@keyframes star-core-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes star-burst-tr {
+  0%, 50% { opacity: 0; transform: translate3d(0, 0, 0); }
+  70% { opacity: 1; transform: translate3d(9px, -9px, 0); }
+  100% { opacity: 0; transform: translate3d(9px, -9px, 0); }
+}
+
+@keyframes star-burst-bl {
+  0%, 50% { opacity: 0; transform: translate3d(0, 0, 0); }
+  70% { opacity: 1; transform: translate3d(-9px, 9px, 0); }
+  100% { opacity: 0; transform: translate3d(-9px, 9px, 0); }
+}
+
+@keyframes pin-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+.animate-star-core {
+  animation: star-core-pulse var(--star-cycle, 2s) ease-in-out infinite;
+}
+
+.animate-star-tr {
+  animation: star-burst-tr var(--star-cycle, 2s) ease-out infinite;
+}
+
+.animate-star-bl {
+  animation: star-burst-bl var(--star-cycle, 2s) ease-out infinite;
+}
+
+.animate-pin-float {
+  animation: pin-float 3s ease-in-out infinite;
 }

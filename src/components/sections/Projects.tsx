@@ -56,28 +56,15 @@ const TwinStarIcon: React.FC<{ isHovered?: boolean }> = ({ isHovered = false }) 
   const twinStarClass = "text-[7px] leading-none text-[#007A7C] dark:text-[#00FBFF] pointer-events-none select-none";
 
   return (
-    <div className="relative flex items-center justify-center" style={{ width: 18, height: 18 }}>
-      <m.div 
-        animate={{ scale: [1, 1.18, 1] }} 
-        transition={{ duration: cycleDuration, ease: "easeInOut", repeat: Infinity }} 
-        className="relative z-10"
-      >
+    <div
+      className="relative flex items-center justify-center"
+      style={{ width: 18, height: 18, '--star-cycle': `${cycleDuration}s` } as React.CSSProperties}
+    >
+      <div className="relative z-10 animate-star-core">
         <Sparkle className="w-4 h-4 text-[#007A7C] dark:text-[#00FBFF]" />
-      </m.div>
-      <m.span 
-        className={`absolute ${twinStarClass}`} 
-        animate={{ opacity: [0, 0, 1, 0], x: [0, 0, 9, 9], y: [0, 0, -9, -9] }} 
-        transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}
-      >
-        ✦
-      </m.span>
-      <m.span 
-        className={`absolute ${twinStarClass}`} 
-        animate={{ opacity: [0, 0, 1, 0], x: [0, 0, -9, -9], y: [0, 0, 9, 9] }} 
-        transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}
-      >
-        ✧
-      </m.span>
+      </div>
+      <span className={`absolute animate-star-tr ${twinStarClass}`} aria-hidden="true">✦</span>
+      <span className={`absolute animate-star-bl ${twinStarClass}`} aria-hidden="true">✧</span>
     </div>
   );
 };
@@ -665,10 +652,18 @@ export const Projects: React.FC = () => {
   ];
 
   return (
-    <section id="projects" className="py-12 sm:py-16 md:py-20 relative overflow-hidden scroll-mt-24 w-full">
-      {/* Background depth glows */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[rgba(139,92,246,0.12)] rounded-full blur-[150px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[rgba(217,70,239,0.08)] rounded-full blur-[120px] -z-10 pointer-events-none" />
+    <section id="projects" className="py-12 sm:py-16 md:py-20 relative overflow-hidden scroll-mt-24 w-full section-cv">
+      {/* Background depth glows (pure radial gradients, zero blur filter cost) */}
+      <div
+        className="absolute top-0 right-1/4 w-[32rem] h-[32rem] rounded-full -z-10 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 left-1/3 w-[28rem] h-[28rem] rounded-full -z-10 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(217,70,239,0.1) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-8">
         {/* Section Main Title */}

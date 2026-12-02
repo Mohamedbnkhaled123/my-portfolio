@@ -25,12 +25,13 @@ export const Typewriter: React.FC<TypewriterProps> = ({
   className = '',
   style,
 }) => {
-  const [displayText, setDisplayText] = useState('');
+  const initialText = strings[0] ?? '';
+  const [displayText, setDisplayText] = useState(initialText);
 
   // All mutable loop state lives in refs — immune to re-renders
   const stringIdxRef = useRef(0);
-  const charIdxRef = useRef(0);
-  const isDeletingRef = useRef(false);
+  const charIdxRef = useRef(initialText.length);
+  const isDeletingRef = useRef(true);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Cache props in refs so the tick function never goes stale
@@ -82,8 +83,8 @@ export const Typewriter: React.FC<TypewriterProps> = ({
       }
     };
 
-    // Start the single loop
-    timeoutRef.current = setTimeout(tick, typingSpeedRef.current);
+    // Defer first mutation past initial hydration window so TBT stays clear
+    timeoutRef.current = setTimeout(tick, Math.max(1800, delayBetweenRef.current));
 
     // Cleanup — kills the ONE active timeout, guaranteed no leak
     return () => {

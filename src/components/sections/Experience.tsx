@@ -49,7 +49,7 @@ export const Experience: React.FC = () => {
   ];
 
   return (
-    <section id="experience" className="py-16 md:py-24 bg-card/30 section-fade-edge scroll-mt-24">
+    <section id="experience" className="py-16 md:py-24 bg-card/30 section-fade-edge scroll-mt-24 section-cv">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

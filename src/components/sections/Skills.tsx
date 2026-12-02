@@ -396,7 +396,7 @@ export const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-20 bg-card/10 relative overflow-hidden section-fade-edge scroll-mt-24">
+    <section id="skills" className="py-20 bg-card/10 relative overflow-hidden section-fade-edge scroll-mt-24 section-cv">
       {/* Expanding max-width so proportional scaling can continue beyond strict 1024px caps. 
           Reduced by a total of 35% across the board starting at 1025px per request. */}
       <div className="w-[95vw] lg:w-[90vw] min-[1025px]:w-[60vw] max-w-[1440px] min-[1025px]:max-w-[950px] mx-auto px-4 md:px-8 transition-all duration-300">

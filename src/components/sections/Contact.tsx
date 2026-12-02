@@ -88,10 +88,18 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden scroll-mt-24">
-      {/* Background Glows */}
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-[var(--glow)] rounded-full blur-[180px] -z-10 opacity-30 pointer-events-none" />
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-[var(--glow-magenta)] rounded-full blur-[150px] -z-10 opacity-20 pointer-events-none" />
+    <section id="contact" className="py-24 relative overflow-hidden scroll-mt-24 section-cv">
+      {/* Background Glows (pure radial gradients, zero blur filter cost) */}
+      <div
+        className="absolute bottom-0 left-1/4 w-[600px] h-[600px] rounded-full -z-10 opacity-35 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, var(--glow) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/4 right-0 w-[30rem] h-[30rem] rounded-full -z-10 opacity-25 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, var(--glow-magenta) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-8">
         {/* Header */}
@@ -218,13 +226,9 @@ export const Contact: React.FC = () => {
               onMouseLeave={() => {}}
               className="relative z-10 flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-transparent outline-none transition-all duration-300 group cursor-pointer"
             >
-              <m.div
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="z-10 flex items-center justify-center"
-              >
+              <div className="z-10 flex items-center justify-center animate-pin-float">
                 <MapPin className="w-4 h-4 text-accent transition-colors duration-300 group-hover:text-accent-cyan" />
-              </m.div>
+              </div>
               <span className="z-10 text-sm font-semibold text-secondary group-hover:text-accent-cyan transition-colors duration-300">{isRtl ? 'القاهرة، مصر' : 'Cairo, Egypt'}</span>
               
               {/* Click Pulse Ripple */}

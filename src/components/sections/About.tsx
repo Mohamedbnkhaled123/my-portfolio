@@ -33,13 +33,16 @@ const AnimatedAboutBadge: React.FC<{
           onMouseLeave={() => setIsHovered(false)}
           className={`relative z-10 cursor-pointer flex items-center justify-center gap-3 px-6 py-2.5 rounded-full bg-transparent outline-none transition-all duration-500 ease-out ${isRtl ? 'flex-row-reverse' : ''}`}
         >
-          {/* Unified ✧ Star Engine */}
-          <div className="relative flex items-center justify-center" style={{ width: 18, height: 18 }}>
-            <m.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: cycleDuration, ease: "easeInOut", repeat: Infinity }} className="relative z-10">
+          {/* Unified ✧ Star Engine (pure CSS, zero JS RAF loop) */}
+          <div
+            className="relative flex items-center justify-center"
+            style={{ width: 18, height: 18, '--star-cycle': `${cycleDuration}s` } as React.CSSProperties}
+          >
+            <div className="relative z-10 animate-star-core">
               <Sparkle className="w-4 h-4 text-[#007A7C] dark:text-[#00FBFF]" />
-            </m.div>
-            <m.span className={`absolute ${twinStarClass}`} animate={{ opacity: [0, 0, 1, 0], x: [0, 0, 9, 9], y: [0, 0, -9, -9] }} transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}>✦</m.span>
-            <m.span className={`absolute ${twinStarClass}`} animate={{ opacity: [0, 0, 1, 0], x: [0, 0, -9, -9], y: [0, 0, 9, 9] }} transition={{ duration: cycleDuration, times: [0, 0.5, 0.7, 1], ease: "easeOut", repeat: Infinity }}>✧</m.span>
+            </div>
+            <span className={`absolute animate-star-tr ${twinStarClass}`} aria-hidden="true">✦</span>
+            <span className={`absolute animate-star-bl ${twinStarClass}`} aria-hidden="true">✧</span>
           </div>
           <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wide">
             {t('about.title')}
@@ -88,10 +91,18 @@ export const About: React.FC = () => {
   });
 
   return (
-    <section id="about" className="py-12 sm:py-16 md:py-20 relative overflow-hidden scroll-mt-24 w-full">
-      {/* Background Glow — Violet + Magenta depth layers */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-[rgba(139,92,246,0.15)] rounded-full blur-[128px] -z-10 opacity-30 pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[rgba(217,70,239,0.08)] rounded-full blur-[120px] -z-10 pointer-events-none" />
+    <section id="about" className="py-12 sm:py-16 md:py-20 relative overflow-hidden scroll-mt-24 w-full section-cv">
+      {/* Background Glow — Pure radial gradients (zero blur filter cost) */}
+      <div
+        className="absolute top-1/2 left-0 w-[30rem] h-[30rem] rounded-full -z-10 opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.22) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] rounded-full -z-10 opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(217,70,239,0.14) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-8 w-full">
         

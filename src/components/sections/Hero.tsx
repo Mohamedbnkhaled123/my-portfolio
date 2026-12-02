@@ -271,12 +271,12 @@ const StaticOrbitIcon: React.FC<{
   };
 
   return (
-    <m.div
+    <div
       className="cursor-pointer z-30 outline-none"
       style={{ outline: 'none', WebkitTapHighlightColor: 'transparent' }}
       onClick={handleIconClick}
-      onHoverStart={() => !isClicked && setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
+      onMouseEnter={() => !isClicked && setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {/* Vertical float — GPU-composited CSS animation (zero JS RAF overhead) */}
       <div
@@ -287,15 +287,11 @@ const StaticOrbitIcon: React.FC<{
           '--delay': `${index * 0.3}s`,
         } as React.CSSProperties}
       >
-        <m.div
+        <div
           suppressHydrationWarning
-          animate={{
-            scale: isClicked ? 1.2 : isHovered ? 1.08 : 1,
-          }}
-          transition={{
-            scale: { type: 'spring', stiffness: 400, damping: 20 },
-          }}
-          className="relative bg-card/60 backdrop-blur-xl overflow-hidden rounded-xl sm:rounded-2xl flex items-center justify-center group/icon outline-none select-none transition-shadow duration-300 ease-in-out"
+          className={`relative bg-card/60 backdrop-blur-xl overflow-hidden rounded-xl sm:rounded-2xl flex items-center justify-center group/icon outline-none select-none transition-[transform,box-shadow] duration-200 ease-out ${
+            isClicked ? 'scale-120' : isHovered ? 'scale-[1.08]' : 'scale-100'
+          }`}
           style={{ outline: 'none', padding: iconPadding, boxShadow: getBoxShadow() }}
         >
           <item.Icon
@@ -325,9 +321,9 @@ const StaticOrbitIcon: React.FC<{
               />
             )}
           </AnimatePresence>
-        </m.div>
+        </div>
       </div>
-    </m.div>
+    </div>
   );
 };
 
@@ -502,10 +498,21 @@ export const Hero: React.FC = () => {
 
   return (
     <section id="hero" className="w-full min-h-[calc(100vh-5rem)] flex items-center justify-center py-8 sm:py-14 md:py-20 relative scroll-mt-20">
-      <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[rgba(139,92,246,0.15)] rounded-full blur-[128px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[rgba(217,70,239,0.12)] rounded-full blur-[128px] -z-10 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-[rgba(6,182,212,0.04)] sm:bg-[rgba(6,182,212,0.08)] rounded-full blur-[120px] sm:blur-[180px] -z-10 pointer-events-none" />
-      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[400px] sm:w-[600px] h-[200px] sm:h-[300px] bg-[rgba(139,92,246,0.08)] rounded-full blur-[120px] -z-10 pointer-events-none" />
+      <div
+        className="absolute top-1/4 left-1/4 w-96 sm:w-[32rem] h-96 sm:h-[32rem] rounded-full -z-10 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.16) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 right-1/4 w-96 sm:w-[32rem] h-96 sm:h-[32rem] rounded-full -z-10 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(217,70,239,0.13) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[640px] h-[360px] sm:h-[640px] rounded-full -z-10 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-8 w-full">
         <div className="grid grid-cols-12 gap-y-8 gap-x-2 sm:gap-x-4 md:gap-x-10 lg:gap-x-16 items-center">
@@ -554,7 +561,7 @@ export const Hero: React.FC = () => {
 
               {/* SECONDARY CTA */}
               <RevealInteractive radiusClass="rounded-lg" className="flex-1 min-w-0 md:flex-none md:w-40 h-9 min-[425px]:h-10 md:h-12 light-teal-spotlight">
-                <m.button
+                <button
                   onClick={() => {
                     playClickSound();
                     fireContactPulse();
@@ -562,17 +569,13 @@ export const Hero: React.FC = () => {
                     setTimeout(() => setIsGlowFlash(false), 800);
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative overflow-hidden w-full h-full bg-transparent border-2 border-black/10 dark:border-white/10 text-accent-cyan rounded-lg font-bold flex items-center justify-center transition-all hover:bg-accent-cyan/10 hover:border-accent-cyan hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] cursor-pointer text-[11px] sm:text-xs md:text-base whitespace-nowrap px-2"
+                  className="relative overflow-hidden w-full h-full bg-transparent border-2 border-black/10 dark:border-white/10 text-accent-cyan rounded-lg font-bold flex items-center justify-center transition-all active:scale-95 hover:bg-accent-cyan/10 hover:border-accent-cyan hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] cursor-pointer text-[11px] sm:text-xs md:text-base whitespace-nowrap px-2"
                 >
-                  <m.div
-                    className="absolute inset-0 bg-[#00FBFF] pointer-events-none"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: isGlowFlash ? 0.2 : 0 }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                  <div
+                    className={`absolute inset-0 bg-[#00FBFF] pointer-events-none transition-opacity duration-700 ease-out ${isGlowFlash ? 'opacity-20' : 'opacity-0'}`}
                   />
                   <span className="relative z-10">{t('hero.contactMe')}</span>
-                </m.button>
+                </button>
               </RevealInteractive>
             </div>
           </div>
