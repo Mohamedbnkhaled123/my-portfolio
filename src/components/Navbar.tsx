@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useAppStore } from '../store/useAppStore';
 import { Menu, X, Download } from 'lucide-react';
 import { RevealInteractive } from './RevealInteractive';
-import { m, AnimatePresence } from 'framer-motion';
 import { HeaderControls } from './HeaderControls';
 
 interface NavItem {
@@ -218,51 +217,43 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* ═══ COLLAPSED MENU DROPDOWN (Animated) ═══ */}
-      <AnimatePresence>
-        {isOpen && (
-          <m.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden bg-background border-b border-white/5 overflow-hidden"
-          >
-            <div className="px-6 pt-2 pb-5 space-y-2">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    suppressHydrationWarning
-                    onClick={() => handleNavClick(item.id)}
-                    className={`block w-full text-start px-3 py-2 rounded-md font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/30'
-                        : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-transparent'
-                    }`}
-                  >
-                    {t(`nav.${item.key}`)}
-                  </button>
-                );
-              })}
-              
-              {/* Mobile CV Download */}
-              <div className="min-[376px]:hidden mt-4">
-                <a
-                  href="/Mohamed_Khaled_CV.pdf"
-                  download="Mohamed_Khaled_CV.pdf"
-                  className="flex items-center justify-center gap-2 w-full text-start px-3 py-2 rounded-md font-medium transition-colors border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 cursor-pointer"
+      {/* ═══ COLLAPSED MENU DROPDOWN (Pure CSS, zero framer-motion) ═══ */}
+      {isOpen && (
+        <div className="md:hidden bg-background border-b border-white/5 overflow-hidden transition-opacity duration-200">
+          <div className="px-6 pt-2 pb-5 space-y-2">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  suppressHydrationWarning
+                  onClick={() => handleNavClick(item.id)}
+                  className={`block w-full text-start px-3 py-2 rounded-md font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/30'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-transparent'
+                  }`}
                 >
-                  <Download className="w-4 h-4" />
-                  <span suppressHydrationWarning>{t('nav.downloadCV')}</span>
-                </a>
-              </div>
+                  {t(`nav.${item.key}`)}
+                </button>
+              );
+            })}
+            
+            {/* Mobile CV Download */}
+            <div className="min-[376px]:hidden mt-4">
+              <a
+                href="/Mohamed_Khaled_CV.pdf"
+                download="Mohamed_Khaled_CV.pdf"
+                className="flex items-center justify-center gap-2 w-full text-start px-3 py-2 rounded-md font-medium transition-colors border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span suppressHydrationWarning>{t('nav.downloadCV')}</span>
+              </a>
             </div>
-          </m.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

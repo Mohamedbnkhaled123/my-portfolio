@@ -3,7 +3,6 @@
 import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import Image from 'next/image';
 import { useAppStore } from '../../store/useAppStore';
-import { m, useMotionValue, useSpring, useTransform, useMotionTemplate, AnimatePresence, type MotionValue } from 'framer-motion';
 import profileImg from '../../assets/profile.jpg';
 import { RevealInteractive } from '../RevealInteractive';
 import { Typewriter } from '../Typewriter';
@@ -182,41 +181,36 @@ function computeDimensions(vw: number): Omit<OrbitDimensions, 'hasMeasured'> {
 }
 
 // ═══════════════════════════════════════════════════
-// ORBIT SLOT — Positions icon with spring-driven repulsion
-// Uses useTransform for radial displacement from center,
-// ensuring 60fps via Framer Motion's optimized path.
+// ORBIT SLOT — Positions icon with CSS-var driven repulsion
+// Uses CSS custom property `--repulsion` for 60fps GPU-composited
+// displacement with zero Framer Motion hydration cost.
 // ═══════════════════════════════════════════════════
 const OrbitSlot: React.FC<{
   cx: number;
   cy: number;
   angle: number;
-  repulsionSpring: MotionValue<number>;
   pushDist: number;
   visible: boolean;
   children: React.ReactNode;
-}> = ({ cx, cy, angle, repulsionSpring, pushDist, visible, children }) => {
-  const pushDistRef = useRef(pushDist);
-  pushDistRef.current = pushDist;
-
-  const x = useTransform(repulsionSpring, (v: number) => v * Math.cos(angle) * pushDistRef.current);
-  const y = useTransform(repulsionSpring, (v: number) => v * Math.sin(angle) * pushDistRef.current);
+}> = ({ cx, cy, angle, pushDist, visible, children }) => {
+  const pushX = Math.cos(angle) * pushDist;
+  const pushY = Math.sin(angle) * pushDist;
 
   return (
-    <m.div
+    <div
       suppressHydrationWarning
-      className={`absolute transition-opacity duration-200 ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+      className={`absolute transition-[opacity,transform] duration-300 ease-out ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       style={{
         left: `calc(50% + ${cx}px)`,
         top: `calc(50% + ${cy}px)`,
-        x,
-        y,
+        transform: `translate3d(calc(var(--repulsion, 0) * ${pushX}px), calc(var(--repulsion, 0) * ${pushY}px), 0)`,
         zIndex: 30,
       }}
     >
       <div style={{ transform: 'translate(-50%, -50%)' }}>
         {children}
       </div>
-    </m.div>
+    </div>
   );
 };
 
@@ -308,19 +302,13 @@ const StaticOrbitIcon: React.FC<{
             {item.name}
           </span>
 
-          {/* Click flash burst — radial brand-color expansion */}
-          <AnimatePresence>
-            {isClicked && (
-              <m.div
-                className="absolute inset-0 rounded-xl sm:rounded-2xl pointer-events-none"
-                style={{ background: `radial-gradient(circle, ${glowHex}44 0%, transparent 70%)` }}
-                initial={{ opacity: 0.8, scale: 1 }}
-                animate={{ opacity: 0, scale: 1.5 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-              />
-            )}
-          </AnimatePresence>
+          {/* Click flash burst — pure CSS radial brand-color expansion */}
+          <div
+            className={`absolute inset-0 rounded-xl sm:rounded-2xl pointer-events-none transition-[opacity,transform] duration-500 ease-out ${
+              isClicked ? 'opacity-80 scale-150' : 'opacity-0 scale-100'
+            }`}
+            style={{ background: `radial-gradient(circle, ${glowHex}44 0%, transparent 70%)` }}
+          />
         </div>
       </div>
     </div>
@@ -373,42 +361,26 @@ export const Hero: React.FC = () => {
   } = useOrbitDimensions();
 
   // ═══════════════════════════════════════════════════
-  // PROXIMITY-BASED SCALE + REPULSION PIPELINE
-  //
-  // Architecture (Zero React Re-renders):
-  //   1. mousemove on container → compute distance D from image center
-  //   2. Map D to proximity [0..1] via inverse clamped formula
-  //   3. Feed proximity into MotionValue → Spring → useTransform
-  //   4. Spring drives both assemblyScale AND icon repulsion
-  //
-  // All math runs in the event handler. Only MotionValues are
-  // mutated — zero useState, zero re-renders, guaranteed 60fps.
+  // PROXIMITY-BASED SCALE + REPULSION PIPELINE (Pure CSS Vars)
+  // Zero React re-renders, zero Framer Motion runtime above the fold.
   // ═══════════════════════════════════════════════════
-  const rawProximity = useMotionValue(0);
-  const hoverSpring = useSpring(rawProximity, { stiffness: 180, damping: 22, mass: 0.6 });
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Proximity-based Image Scale Spring
-  const targetScale = useMotionValue(1.0);
-  const assemblyScale = useSpring(targetScale, { stiffness: 500, damping: 15 });
-
-  // Repulsion spring — icons push outward proportionally to proximity
-  const repulsionRaw = useMotionValue(0);
-  const repulsionSpring = useSpring(repulsionRaw, { stiffness: 150, damping: 20, mass: 0.8 });
-
-  // Derived animated values — scale DISABLED: image stays static like About section
-  const outerGlowOpacity = useTransform(hoverSpring, [0, 1], [0.3, 0.7]);
-
-  // Track whether we're in a click pulse (click overrides hover proximity)
+  const imageRef = useRef<HTMLDivElement>(null);
+  const lastProximityRef = useRef(0);
   const isClickPulseRef = useRef(false);
 
-  // ── Proximity Mouse Handler ──
-  // Computes distance from cursor to image center, maps to 0..1 proximity.
-  // Activation radius = profileSize * 1.2 (defined just beyond the image edge).
-  const handleContainerMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isClickPulseRef.current) return; // Don't override click animation
+  const setAssemblyVars = (proximity: number, repulsion: number, scale: number) => {
+    const el = containerRef.current;
+    if (!el) return;
+    el.style.setProperty('--repulsion', repulsion.toString());
+    el.style.setProperty('--assembly-scale', scale.toString());
+    el.style.setProperty('--glow-opacity', (0.3 + proximity * 0.4).toString());
+  };
 
-    if (!imageRef.current) return;
+  // ── Proximity Mouse Handler ──
+  const handleContainerMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isClickPulseRef.current || !imageRef.current) return;
+
     const rect = imageRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -416,83 +388,60 @@ export const Hero: React.FC = () => {
     const dx = e.clientX - centerX;
     const dy = e.clientY - centerY;
     const distance = Math.sqrt(dx * dx + dy * dy);
-
-    // Activation radius: proximity starts when cursor enters ~1.2× the image radius
     const activationRadius = (rect.width / 2) * 1.2;
 
     if (distance >= activationRadius) {
-      // Outside activation zone — decay to base
-      rawProximity.set(0);
-      repulsionRaw.set(0);
+      lastProximityRef.current = 0;
+      setAssemblyVars(0, 0, 1.0);
       return;
     }
 
-    // Map distance → proximity: 1.0 at center, 0.0 at activation edge
     const proximity = Math.max(0, Math.min(1, 1 - distance / activationRadius));
-
-    rawProximity.set(proximity);
-    repulsionRaw.set(proximity * 0.6); // Icons push out at 60% of scale intensity
-
-    // Only update scale if not actively holding a click
-    if (!isClickPulseRef.current) {
-      targetScale.set(1.0 + proximity * 0.1);
-    }
+    lastProximityRef.current = proximity;
+    setAssemblyVars(proximity, proximity * 0.6, 1.0 + proximity * 0.1);
   };
 
   // ── Mouse Leave ──
-  // Spring physics handle the 300ms+ smooth decay automatically
   const handleContainerMouseLeave = () => {
     if (isClickPulseRef.current) return;
-    rawProximity.set(0);
-    repulsionRaw.set(0);
-    targetScale.set(1.0);
+    lastProximityRef.current = 0;
+    setAssemblyVars(0, 0, 1.0);
   };
 
   // ── Click/Touch Handler ──
-  // Overrides proximity with a full-intensity pulse, then releases
   const handleAssemblyClick = () => {
     if (isClickPulseRef.current) return;
     isClickPulseRef.current = true;
-    rawProximity.set(1);
-    repulsionRaw.set(1);
-    targetScale.set(1.15); // Instant click pop
+    setAssemblyVars(1, 1, 1.15);
     setIsPulsing(true);
 
     if (imageRef.current) {
       const rect = imageRef.current.getBoundingClientRect();
-      glowX.set(rect.width / 2);
-      glowY.set(rect.height / 2);
+      imageRef.current.style.setProperty('--gx', `${rect.width / 2}px`);
+      imageRef.current.style.setProperty('--gy', `${rect.height / 2}px`);
     }
 
-    // 0.5s explicitly holding the 1.15 scale
     setTimeout(() => {
-      // Returns to specific proximity-based scale (not strictly 1.0)
-      targetScale.set(1.0 + rawProximity.get() * 0.1);
+      const p = lastProximityRef.current;
+      setAssemblyVars(p, p * 0.6, 1.0 + p * 0.1);
       isClickPulseRef.current = false;
     }, 1000);
 
     setTimeout(() => {
-      rawProximity.set(0);
-      repulsionRaw.set(0);
+      if (!isClickPulseRef.current && lastProximityRef.current === 0) {
+        setAssemblyVars(0, 0, 1.0);
+      }
       setIsPulsing(false);
-      // Wait, we DO NOT reset targetScale here anymore because the mouse might still be hovered.
-      // If mouse is outside, handleContainerMouseLeave's fallback or the next mouseMove resolves it.
     }, 1200);
   };
 
   // Border reveal mouse tracking (for the gradient ring on the profile)
-  const imageRef = useRef<HTMLDivElement>(null);
-  const glowX = useMotionValue(0);
-  const glowY = useMotionValue(0);
-
   const handleImageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!imageRef.current) return;
     const rect = imageRef.current.getBoundingClientRect();
-    glowX.set(e.clientX - rect.left);
-    glowY.set(e.clientY - rect.top);
+    imageRef.current.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+    imageRef.current.style.setProperty('--gy', `${e.clientY - rect.top}px`);
   };
-
-  const glowTemplate = useMotionTemplate`radial-gradient(120px circle at ${glowX}px ${glowY}px, white, transparent)`;
 
   const total = orbitIcons.length;
 
@@ -585,7 +534,7 @@ export const Hero: React.FC = () => {
                Max-width prevents overflow into text column. */}
           <div className={`col-span-12 ${isSideBySide ? 'min-[321px]:col-span-5' : ''} lg:col-span-5 flex flex-col justify-center items-center z-10 w-full min-w-0 relative overflow-visible`}>
 
-            <m.div
+            <div
               ref={containerRef}
               suppressHydrationWarning
               className="relative flex items-center justify-center aspect-square"
@@ -598,14 +547,14 @@ export const Hero: React.FC = () => {
               onMouseLeave={handleContainerMouseLeave}
             >
               {/* Outer Glow Ring — Cyber-Noir ambient emission */}
-              <m.div
+              <div
                 suppressHydrationWarning
-                className="absolute rounded-full aspect-square blur-xl z-0 pointer-events-none"
+                className="absolute rounded-full aspect-square blur-xl z-0 pointer-events-none transition-opacity duration-300"
                 style={{
                   width: profileSize + 40,
                   maxWidth: '80%',
                   background: 'linear-gradient(135deg, #06b6d4, #8b5cf6, #d946ef)',
-                  opacity: outerGlowOpacity,
+                  opacity: 'var(--glow-opacity, 0.3)',
                 }}
               />
 
@@ -623,7 +572,6 @@ export const Hero: React.FC = () => {
                     cx={cx}
                     cy={cy}
                     angle={angle}
-                    repulsionSpring={repulsionSpring}
                     pushDist={repulsionDist}
                     visible={hasMeasured}
                   >
@@ -637,41 +585,37 @@ export const Hero: React.FC = () => {
                    We apply WebKit specific fixes (translateZ(0), isolation, and mask-image)
                    to guarantee the clip path holds during the grayscale 
                    filter transition and scaling transforms. */}
-              <m.div
+              <div
                 ref={imageRef}
                 onMouseMove={handleImageMouseMove}
                 onClick={handleAssemblyClick}
-                className="relative shrink-0 aspect-square flex items-center justify-center z-10 group/profile pointer-events-auto rounded-full overflow-hidden cursor-pointer"
+                className="relative shrink-0 aspect-square flex items-center justify-center z-10 group/profile pointer-events-auto rounded-full overflow-hidden cursor-pointer transition-transform duration-300 ease-out"
                 style={{
                   width: profileSize,
                   maxWidth: '62%',
-                  scale: assemblyScale,
                   clipPath: 'circle(50%)',
                   WebkitClipPath: 'circle(50%)',
-                  transform: 'translateZ(0)',
-                  WebkitTransform: 'translateZ(0)',
+                  transform: 'translateZ(0) scale(var(--assembly-scale, 1))',
+                  WebkitTransform: 'translateZ(0) scale(var(--assembly-scale, 1))',
                   isolation: 'isolate',
                   maskImage: 'radial-gradient(white, black)',
                   WebkitMaskImage: '-webkit-radial-gradient(white, black)',
                 }}
               >
                 {/* Border Reveal Layer */}
-                <m.div
+                <div
                   className={`absolute inset-0 rounded-full z-0 transition-opacity duration-300 ${isPulsing ? 'opacity-0' : 'opacity-0 group-hover/profile:opacity-100'}`}
                   style={{
                     background: 'var(--gradient-border)',
-                    maskImage: glowTemplate,
-                    WebkitMaskImage: glowTemplate,
+                    maskImage: 'radial-gradient(120px circle at var(--gx, 50%) var(--gy, 50%), white, transparent)',
+                    WebkitMaskImage: 'radial-gradient(120px circle at var(--gx, 50%) var(--gy, 50%), white, transparent)',
                   }}
                 />
                 
 
                 {/* Border Pulse Layer */}
-                <m.div
-                  className="absolute inset-0 rounded-full z-0 pointer-events-none"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: isPulsing ? 1 : 0 }}
-                  transition={{ duration: 0.8, ease: 'easeOut' }}
+                <div
+                  className={`absolute inset-0 rounded-full z-0 pointer-events-none transition-opacity duration-700 ease-out ${isPulsing ? 'opacity-100' : 'opacity-0'}`}
                   style={{ background: 'var(--gradient-border)' }}
                 />
 
@@ -693,9 +637,9 @@ export const Hero: React.FC = () => {
                     draggable={false}
                   />
                 </div>
-              </m.div>
+              </div>
 
-            </m.div>
+            </div>
 
           </div>
         </div>
