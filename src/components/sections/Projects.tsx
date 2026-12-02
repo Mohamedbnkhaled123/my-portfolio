@@ -307,18 +307,16 @@ const ProjectCard: React.FC<{ project: ProjectData; t: (path: string) => string 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} — ${t('projects.liveLabel')}`}
-              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl p-[1.5px] bg-gradient-to-br from-cyan-400/50 via-purple-500/40 to-fuchsia-500/50 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl overflow-hidden transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  sizes="72px"
-                  loading="lazy"
-                  className="object-cover"
-                />
-              </div>
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="72px"
+                loading="lazy"
+                className="object-cover"
+              />
             </a>
 
             <h3 className={`text-lg sm:text-xl font-semibold text-primary leading-snug transition-colors duration-200 group-hover/card:text-accent-cyan ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
@@ -436,18 +434,16 @@ const FlagshipProjectCard: React.FC<{
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t(`${prefix}.title`)} — ${t(`${prefix}.liveDemoBtn`)}`}
-              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl p-[2px] bg-gradient-to-br from-cyan-400/60 via-purple-500/50 to-fuchsia-500/60 shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(0,251,255,0.3)]"
+              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  sizes="(max-width: 640px) 192px, (max-width: 1024px) 208px, 224px"
-                  loading="lazy"
-                  className="object-cover transition-transform duration-500 group-hover/preview:scale-105"
-                />
-              </div>
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(max-width: 640px) 192px, (max-width: 1024px) 208px, 224px"
+                loading="lazy"
+                className="object-cover transition-transform duration-500 group-hover/preview:scale-105"
+              />
             </a>
           </div>
         </div>
