@@ -32,6 +32,7 @@ interface ProjectData {
   liveUrl: string;
   image: StaticImageData;
   imageAlt: string;
+  frameGradient: string;
 }
 
 interface FlagshipProjectData {
@@ -41,6 +42,7 @@ interface FlagshipProjectData {
   backendRepoUrl: string;
   image: StaticImageData;
   imageAlt: string;
+  frameGradient: string;
   tech: string[];
   highlightIcons: [React.ElementType, React.ElementType, React.ElementType];
 }
@@ -307,16 +309,19 @@ const ProjectCard: React.FC<{ project: ProjectData; t: (path: string) => string 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} — ${t('projects.liveLabel')}`}
-              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl overflow-hidden transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              style={{ background: project.frameGradient }}
+              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl p-[1.5px] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                sizes="72px"
-                loading="lazy"
-                className="object-cover"
-              />
+              <div className="relative w-full h-full rounded-[14.5px] overflow-hidden bg-white dark:bg-[#070d1e]">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="72px"
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
             </a>
 
             <h3 className={`text-lg sm:text-xl font-semibold text-primary leading-snug transition-colors duration-200 group-hover/card:text-accent-cyan ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
@@ -434,16 +439,19 @@ const FlagshipProjectCard: React.FC<{
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t(`${prefix}.title`)} — ${t(`${prefix}.liveDemoBtn`)}`}
-              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              style={{ background: project.frameGradient }}
+              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl p-[2px] shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                sizes="(max-width: 640px) 192px, (max-width: 1024px) 208px, 224px"
-                loading="lazy"
-                className="object-cover transition-transform duration-500 group-hover/preview:scale-105"
-              />
+              <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 192px, (max-width: 1024px) 208px, 224px"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-500 group-hover/preview:scale-105"
+                />
+              </div>
             </a>
           </div>
         </div>
@@ -577,6 +585,7 @@ export const Projects: React.FC = () => {
       backendRepoUrl: 'https://github.com/Mohamedbnkhaled123/Spider-math-back-end',
       image: spiderMathImg,
       imageAlt: 'Spider Math — Multi-Curriculum Mathematics LMS',
+      frameGradient: 'linear-gradient(135deg, #eab308 0%, #7c3aed 50%, #d97706 100%)',
       tech: [
         'Angular (Standalone, Signals, SSR/SSG)',
         'TypeScript',
@@ -600,6 +609,7 @@ export const Projects: React.FC = () => {
       backendRepoUrl: 'https://github.com/Mohamedbnkhaled123/back-end-E-commerce',
       image: shoproImg,
       imageAlt: 'shoPRO — Enterprise Full-Stack E-Commerce Ecosystem',
+      frameGradient: 'linear-gradient(135deg, #06b6d4 0%, #0f2b5b 52%, #38bdf8 100%)',
       tech: [
         'Angular 21 (Signals & Standalone)',
         'Node.js & Express 5',
@@ -623,6 +633,7 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://iq-test-online.vercel.app/',
       image: iqTestImg,
       imageAlt: 'IQ & Personality Assessment Platform Logo',
+      frameGradient: 'linear-gradient(135deg, #e2e8f0 0%, #64748b 50%, #cbd5e1 100%)',
     },
     {
       key: 'parisClinic',
@@ -631,6 +642,7 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://paris-clinic.vercel.app/',
       image: parisClinicImg,
       imageAlt: 'Paris Clinic Dental Care Logo',
+      frameGradient: 'linear-gradient(135deg, #1e3a8a 0%, #38bdf8 52%, #93c5fd 100%)',
     },
     {
       key: 'veloraBags',
@@ -639,6 +651,7 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://velora-bag.vercel.app/',
       image: veloraBagsImg,
       imageAlt: 'Velora Bags Store Logo',
+      frameGradient: 'linear-gradient(135deg, #9a7438 0%, #e8dfd7 50%, #6b4f2a 100%)',
     }
   ];
 
