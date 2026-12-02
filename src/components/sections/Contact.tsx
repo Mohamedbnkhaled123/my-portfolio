@@ -116,9 +116,9 @@ export const Contact: React.FC = () => {
           </RevealInteractive>
 
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-4 leading-tight mt-6">
-            {isRtl ? 'لنبني شيئاً ' : "Let's Build "}
+            {isRtl ? 'لنبني مشروعك ' : "Let's Work "}
             <span className="text-premium-gradient">
-              {isRtl ? 'مذهلاً معاً' : 'Something Great'}
+              {isRtl ? 'القادم معاً' : 'Together'}
             </span>
           </h2>
           <p className="text-secondary text-lg max-w-xl mx-auto">
@@ -164,7 +164,7 @@ export const Contact: React.FC = () => {
                 }
               >
               <RevealCard className="p-5 md:p-6 cursor-pointer group transition-all duration-300 hover:shadow-lg">
-                <div className={`flex items-center gap-4 ${isRtl ? 'flex-row-reverse' : ''}`}>
+                <div className="flex items-center gap-4">
                   {/* Icon Container */}
                   <div
                     className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg"
@@ -174,7 +174,7 @@ export const Contact: React.FC = () => {
                   </div>
 
                   {/* Text */}
-                  <div className={`flex-1 min-w-0 ${isRtl ? 'text-right' : 'text-left'}`}>
+                  <div className="flex-1 min-w-0 text-start">
                     <p className="text-xs uppercase tracking-widest text-secondary font-semibold mb-1">
                       {t(contact.label)}
                     </p>
@@ -187,7 +187,7 @@ export const Contact: React.FC = () => {
                   </div>
 
                   {/* Arrow */}
-                  <div className={`shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 ${isRtl ? '-scale-x-100' : ''}`}>
+                  <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:-translate-y-1 rtl:-scale-x-100">
                     <ArrowUpRight className="w-5 h-5 text-accent" />
                   </div>
                 </div>

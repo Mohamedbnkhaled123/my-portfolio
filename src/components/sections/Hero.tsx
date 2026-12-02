@@ -7,6 +7,7 @@ import { m, useMotionValue, useSpring, useTransform, useMotionTemplate, AnimateP
 import profileImg from '../../assets/profile.jpg';
 import { RevealInteractive } from '../RevealInteractive';
 import { Typewriter } from '../Typewriter';
+import { BidiText } from '../BidiText';
 import { playClickSound } from '../../utils/sounds';
 import { SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiTailwindcss, SiAngular, SiNodedotjs, SiMongodb, SiExpress } from 'react-icons/si';
 import { FaHtml5, FaCss3Alt } from 'react-icons/fa';
@@ -307,7 +308,7 @@ const StaticOrbitIcon: React.FC<{
             }}
           />
           {/* Tooltip */}
-          <span className="absolute -bottom-8 md:-bottom-10 bg-black/80 backdrop-blur-md text-white text-[10px] md:text-xs font-semibold px-2 py-1 rounded-md shadow-lg transition-opacity duration-300 whitespace-nowrap border border-[#8b5cf6]/50 opacity-0 group-hover/icon:opacity-100 pointer-events-none">
+          <span className="absolute -bottom-8 md:-bottom-10 bg-black/80 backdrop-blur-md text-white text-[11px] md:text-xs font-semibold px-2 py-1 rounded-md shadow-lg transition-opacity duration-300 whitespace-nowrap border border-[#8b5cf6]/50 opacity-0 group-hover/icon:opacity-100 pointer-events-none">
             {item.name}
           </span>
 
@@ -345,17 +346,17 @@ export const Hero: React.FC = () => {
   // ═══════════════════════════════════════════════════
   const ctaStrings = lang === 'ar'
     ? [
-      'الإبداع في كل لمسة.',
-      'لنصنع شيئاً استثنائياً معاً.',
-      'رؤيتك الرقمية تبدأ من هنا.',
-      'حول أفكارك إلى تجارب مستخدم مذهلة.',
+      'الدقة الهندسية في كل تفصيل.',
+      'لنبنِ منتجاً رقمياً متماسكاً معاً.',
+      'تطوير تطبيقات ويب موثوقة وسريعة.',
+      'حول أفكارك إلى تطبيقات ويب متكاملة.',
       'ارتقِ بعملك عبر حلول ويب عصرية.',
     ]
     : [
-      'Creativity in every touch.',
-      "Let's build something extraordinary together.",
-      'Your digital journey starts here.',
-      'Transform your ideas into amazing digital experiences.',
+      'Precision engineering in every detail.',
+      "Let's build something reliable together.",
+      'Your product engineering starts here.',
+      'Turn your ideas into scalable web applications.',
       'Elevating your business with modern web solutions.',
     ];
 
@@ -510,49 +511,49 @@ export const Hero: React.FC = () => {
         <div className="grid grid-cols-12 gap-y-8 gap-x-2 sm:gap-x-4 md:gap-x-10 lg:gap-x-16 items-center">
 
           {/* ═══ TEXT & BUTTONS COLUMN ═══ */}
-          <div className={`col-span-12 ${isSideBySide ? 'min-[321px]:col-span-7' : ''} lg:col-span-7 flex flex-col justify-center text-center ${isRtl ? 'min-[321px]:text-right' : 'min-[321px]:text-left'} z-10 w-full`}>
+          <div className="col-span-12 min-[321px]:col-span-7 lg:col-span-7 flex flex-col justify-center text-center min-[321px]:text-start z-10 w-full">
             <p className="text-sm md:text-base font-medium tracking-wide mb-2 md:mb-4 animate-fade-in-up text-accent-cyan transition-colors duration-300">
               <span className="inline-block whitespace-nowrap">{lang === 'ar' ? 'مهندس برمجيات' : 'Full-Stack Software Engineer'}</span>
-              <span className="hidden min-[480px]:inline mx-1.5 opacity-60">|</span>
-              <span className="block min-[480px]:inline whitespace-nowrap mt-0.5 min-[480px]:mt-0">MEAN Stack & React 19</span>
+              <span className="hidden min-[480px]:inline mx-2 opacity-60">|</span>
+              <span className="block min-[480px]:inline whitespace-nowrap mt-1 min-[480px]:mt-0" dir="ltr">MEAN Stack &amp; React 19</span>
             </p>
             <h1 className={`text-4xl min-[321px]:text-[20px] min-[425px]:text-[26px] sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-3 md:mb-6 text-premium-gradient leading-tight transition-all ${lang === 'ar' ? 'arabic-text-fix pt-2 md:pt-4' : ''}`}>
               {t('hero.name')}
             </h1>
             <span className="sr-only">محمد خالد (الدوت / El Dot) - مطور ويب ومهندس برمجيات MEAN Stack</span>
-            <p className={`text-base min-[321px]:text-[9px] min-[425px]:text-[11px] sm:text-sm md:text-lg lg:text-xl text-secondary mb-0 max-w-2xl mx-auto min-[321px]:mx-0 leading-relaxed ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-              {t('hero.intro')}
+            <p className={`text-[11px] sm:text-sm md:text-lg lg:text-xl text-secondary mb-0 max-w-2xl mx-auto min-[321px]:mx-0 leading-relaxed ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+              <BidiText text={t('hero.intro')} />
             </p>
 
             {/* Typewriter CTA — drives engagement */}
-            <div className="min-h-[2rem] md:min-h-[2.5rem] mt-2 md:mt-4 flex items-center" style={{ minHeight: '2rem' }}>
+            <div className="min-h-8 md:min-h-10 mt-2 md:mt-4 flex items-center">
               <Typewriter
                 key={lang}
                 strings={ctaStrings}
                 typingSpeed={30}
                 deletingSpeed={20}
                 delayBetween={1000}
-                className={`text-sm min-[321px]:text-[9px] min-[425px]:text-[11px] sm:text-sm md:text-lg lg:text-xl font-medium text-accent-cyan transition-colors duration-300 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}
+                className={`text-[11px] sm:text-sm md:text-lg lg:text-xl font-medium text-accent-cyan transition-colors duration-300 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}
               />
             </div>
 
             {/* BUTTONS — always a row, below text */}
-            <div className={`flex flex-row items-center justify-center ${isRtl ? 'min-[321px]:justify-start' : 'min-[321px]:justify-start'} gap-2 sm:gap-4 w-full mt-4 sm:mt-8`}>
+            <div className="flex flex-row items-center justify-center min-[321px]:justify-start gap-2 sm:gap-4 w-full mt-4 sm:mt-8">
               {/* PRIMARY CTA */}
-              <RevealInteractive radiusClass="rounded-lg" className="flex-1 min-w-0 md:flex-none md:w-40 h-8 min-[425px]:h-10 md:h-12">
+              <RevealInteractive radiusClass="rounded-lg" className="flex-1 min-w-0 md:flex-none md:w-40 h-9 min-[425px]:h-10 md:h-12">
                 <button
                   onClick={() => {
                     playClickSound();
                     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="w-full h-full bg-premium-gradient text-white rounded-lg font-bold flex items-center justify-center transition-all hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(217,70,239,0.4)] cursor-pointer text-[9px] min-[425px]:text-[11px] sm:text-xs md:text-base whitespace-nowrap px-1"
+                  className="w-full h-full bg-premium-gradient text-white rounded-lg font-bold flex items-center justify-center transition-all hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(217,70,239,0.4)] cursor-pointer text-[11px] sm:text-xs md:text-base whitespace-nowrap px-2"
                 >
                   {t('hero.viewProjects')}
                 </button>
               </RevealInteractive>
 
               {/* SECONDARY CTA */}
-              <RevealInteractive radiusClass="rounded-lg" className="flex-1 min-w-0 md:flex-none md:w-40 h-8 min-[425px]:h-10 md:h-12 light-teal-spotlight">
+              <RevealInteractive radiusClass="rounded-lg" className="flex-1 min-w-0 md:flex-none md:w-40 h-9 min-[425px]:h-10 md:h-12 light-teal-spotlight">
                 <m.button
                   onClick={() => {
                     playClickSound();
@@ -562,7 +563,7 @@ export const Hero: React.FC = () => {
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative overflow-hidden w-full h-full bg-transparent border-2 border-black/10 dark:border-white/10 text-accent-cyan rounded-lg font-bold flex items-center justify-center transition-all hover:bg-accent-cyan/10 hover:border-accent-cyan hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] cursor-pointer text-[9px] min-[425px]:text-[11px] sm:text-xs md:text-base whitespace-nowrap px-1"
+                  className="relative overflow-hidden w-full h-full bg-transparent border-2 border-black/10 dark:border-white/10 text-accent-cyan rounded-lg font-bold flex items-center justify-center transition-all hover:bg-accent-cyan/10 hover:border-accent-cyan hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] cursor-pointer text-[11px] sm:text-xs md:text-base whitespace-nowrap px-2"
                 >
                   <m.div
                     className="absolute inset-0 bg-[#00FBFF] pointer-events-none"

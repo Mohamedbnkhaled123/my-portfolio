@@ -130,18 +130,18 @@ export const translations: Record<Language, Dictionary> = {
     hero: {
       name: "Mohamed Khaled AbdelSattar",
       role: "Full-Stack Software Engineer | MEAN Stack & React",
-      intro: "Crafting premium, high-converting UI/UX designs while maintaining top-tier performance benchmarks and implementing multi-layered security architectures across the stack.",
+      intro: "Engineering responsive React and Angular interfaces paired with fast APIs and multi-layered security architectures across the stack.",
       viewProjects: "View Projects",
       contactMe: "Contact Me",
       downloadCV: "Download CV"
     },
     about: {
       title: "About Me",
-      description: `I am Mohamed Khaled, a 22-year-old Full-Stack Software Engineer and HCMIS graduate. My academic background uniquely bridged core Computer Science principles with in-depth business studies, equipping me with a solid understanding of project management, effective stakeholder communication, and commercial viability.
+      description: `I am Mohamed Khaled, a 22-year-old Full-Stack Software Engineer and HICMIS graduate. My academic background bridged Computer Science fundamentals with business studies, giving me practical grounding in project management, stakeholder communication, and product viability.
 
-My technical career started in frontend engineering with React, before expanding into full-stack architecture through rigorous MEAN Stack training at the National Telecommunication Institute (NTI). Beyond core coding, this journey refined my ability to break down complex projects, gather requirements directly from clients, analyze pain points, and negotiate technical solutions effectively.
+My technical career started in frontend engineering with React before expanding into full-stack architecture through MEAN Stack training at the National Telecommunication Institute (NTI). Beyond coding, this refined my ability to gather requirements directly from clients, analyze bottlenecks, and scope practical technical solutions.
 
-My unique selling proposition (USP) lies in crafting premium, high-converting UI/UX designs while maintaining top-tier performance benchmarks and implementing multi-layered security architectures across the stack. Currently, I continuously advance my engineering skill set by tracking industry shifts and integrating modern AI workflows into software development, aiming to deliver clean, scalable, and business-driven digital products.
+My focus is pairing responsive UI/UX with measurable performance and multi-layered security across the stack. I continuously track engineering shifts and integrate AI workflows into software development to deliver maintainable, scalable web products.
 
 Core Technical Expertise:
 • Frontend Development: Angular (Signals & Standalone Components), React 19, Next.js 15 (App Router, Server Components), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap.
@@ -184,16 +184,16 @@ Core Technical Expertise:
         backendRepoBtn: "Backend Code"
       },
       shoPRO: {
-        title: "shoPRO — Enterprise Full-Stack E-Commerce Ecosystem",
-        description: "A production-grade e-commerce platform engineered to maximize conversion rates and eliminate cart abandonment while providing businesses with deep operational and financial intelligence. Built from the ground up to solve real-world retail scaling challenges, it features an intelligent hybrid guest-to-cloud cart synchronization system, native bilingual localization (Arabic & English) with silky 3D view transitions, a dynamic coupon promotion engine, and an executive Business Intelligence dashboard providing real-time financial trajectory and inventory metrics.",
+        title: "shoPRO — Full-Stack E-Commerce Ecosystem",
+        description: "Production e-commerce platform built to reduce cart abandonment and give operators real-time financial and inventory visibility. Features hybrid guest-to-cloud cart synchronization, bilingual localization (Arabic & English) with 3D view transitions, a dynamic coupon promotion engine, and an executive analytics dashboard tracking revenue trajectory and stock levels.",
         highlightsTitle: "Core Highlights & Architectural Decisions",
-        highlight1Title: "High-Conversion Storefront",
-        highlight1Desc: "Seamless guest-to-authenticated cart migration, interactive fly-to-cart micro-interactions, multi-criteria instant filtering, and 7-stage live order tracking.",
-        highlight2Title: "Executive Business Intelligence Hub",
+        highlight1Title: "Conversion-Focused Storefront",
+        highlight1Desc: "Guest-to-authenticated cart migration, fly-to-cart visual feedback, multi-criteria filtering, and 7-stage live order tracking.",
+        highlight2Title: "Business Intelligence Hub",
         highlight2Desc: "Interactive analytics tracking gross and net revenue, top 10 best-selling items, category revenue share, and expandable transaction audit logs.",
-        highlight3Title: "Robust Engineering Standards",
-        highlight3Desc: "Powered by Angular 21 Standalone Components with Signals & RxJS, backed by a scalable Node.js & Express 5 and MongoDB REST API with JWT role-based security, password encryption, in-memory caching, and soft-delete safeguards.",
-        ctaQuote: "Interested in clean architecture, type-safe reactive state management, and enterprise-grade code scalability? Explore the repository on GitHub to inspect the component decoupling, route guards, and RESTful API design.",
+        highlight3Title: "Full-Stack Engineering Architecture",
+        highlight3Desc: "Built with Angular 21 Standalone Components, Signals, and RxJS, backed by a Node.js, Express 5, and MongoDB REST API featuring JWT role-based auth, password encryption, in-memory caching, and soft-delete safeguards.",
+        ctaQuote: "Explore the Frontend and Backend repositories on GitHub to inspect component decoupling, route guards, reactive state management, and REST API design.",
         liveDemoBtn: "Live Store Demo",
         sourceCodeBtn: "GitHub Code",
         frontendRepoBtn: "Frontend Code",
@@ -268,18 +268,18 @@ Core Technical Expertise:
     hero: {
       name: "محمد خالد عبدالستار",
       role: "مهندس برمجيات فول ستاك | MEAN Stack & React",
-      intro: "أبتكر واجهات مستخدم (UI/UX) استثنائية وعالية التحويل، مع الحفاظ على أعلى معايير الأداء وتطبيق معماريات أمنية قوية ومتكاملة.",
+      intro: "أطوّر واجهات مستخدم مستجيبة بـ React و Angular مدعومة بواجهات برمجة سريعة ومعمارية أمان متعددة الطبقات.",
       viewProjects: "عرض المشاريع",
       contactMe: "تواصل معي",
       downloadCV: "تحميل السيرة الذاتية"
     },
     about: {
       title: "من أنا",
-      description: `أنا محمد خالد، مهندس برمجيات متكامل (Full-Stack Software Engineer) وخريج نظم معلومات الحاسب وإدارة الأعمال (HCMIS). يجمع مساري الأكاديمي بين المبادئ الأساسية لعلوم الحاسب ودراسات إدارة الأعمال، مما منحني فهماً عميقاً لإدارة المشاريع، والتواصل الفعال مع أصحاب المصلحة، والجدوى التجارية للمنتجات.
+      description: `أنا محمد خالد، مهندس برمجيات متكامل (Full-Stack Software Engineer) وخريج نظم معلومات الحاسب وإدارة الأعمال (HICMIS). يجمع مساري الأكاديمي بين أساسيات علوم الحاسب ودراسات إدارة الأعمال، مما منحني خبرة عملية في إدارة المشاريع، والتواصل المباشر مع العملاء، وتحليل جدوى المنتجات.
 
-بدأت مسيرتي التقنية في هندسة الواجهات الأمامية باستخدام React، قبل أن أتوسع نحو معمارية الفول ستاك الكاملة عبر تدريب مكثف في تقنيات MEAN Stack بالمعهد القومي للاتصالات (NTI). ساهمت هذه الرحلة في صقل قدرتي على تفكيك المشاريع المعقدة، وجمع متطلبات العملاء مباشرة، وتحليل نقاط الضعف، والتفاوض على أفضل الحلول التقنية الفعالة.
+بدأت مسيرتي التقنية في تطوير الواجهات الأمامية باستخدام React، قبل أن أتوسع نحو معمارية الفول ستاك الكاملة عبر تدريب MEAN Stack في المعهد القومي للاتصالات (NTI). ساهمت هذه التجربة في صقل قدرتي على تفكيك المشاريع المعقدة، وجمع متطلبات العملاء مباشرة، وتحليل نقاط الضعف، واقتراح حلول تقنية عملية.
 
-تكمن قيمتي الفريدة (USP) في ابتكار واجهات مستخدم (UI/UX) استثنائية وعالية التحويل، مع الحفاظ على أعلى معايير الأداء وتطبيق معماريات أمنية متعددة الطبقات عبر كامل طبقات التطبيق. أعمل باستمرار على تطوير مهاراتي الهندسية من خلال مواكبة تحولات الصناعة ودمج أدوات الذكاء الاصطناعي (AI Workflows) في دورة تطوير البرمجيات لبناء منتجات رقمية نظيفة، قابلة للتوسع، وموجهة لخدمة الأعمال.
+ينصب تركيزي على الجمع بين واجهات المستخدم المستجيبة والأداء القابل للقياس ومعماريات الأمان متعددة الطبقات عبر كامل التطبيق. أتابع باستمرار تطورات هندسة البرمجيات وأدمج مسارات الذكاء الاصطناعي في دورة التطوير لبناء منتجات رقمية نظيفة وقابلة للتوسع.
 
 أبرز القدرات التقنية:
 • تطوير الواجهة الأمامية: تقنيات Angular (Signals & Standalone), React 19, Next.js 15, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap.
@@ -322,16 +322,16 @@ Core Technical Expertise:
         backendRepoBtn: "كود الواجهة الخلفية"
       },
       shoPRO: {
-        title: "منصة shoPRO — نظام تجارة إلكترونية متكامل للمؤسسات",
-        description: "منصة تجارة إلكترونية متكاملة صُممت لتقديم تجربة تسوق فائقة السرعة ترفع معدلات التحويل وتمنح الشركات تحكماً تشغيلياً ومالياً شاملاً. يتميز المشروع بمعمارية هجينة لإدارة سلة المشتريات تمنع فقدان طلبات الزوار، مع دعم أصيل ثنائي اللغة (العربية والإنجليزية) بحركات انتقال ثلاثية الأبعاد سلسة، ومحرك خصومات وكوبونات تفاعلي، ولوحة تحكم ذكية تقدم رسوماً بيانية وتقارير لحظية للمبيعات وصافي الأرباح.",
+        title: "منصة shoPRO — نظام تجارة إلكترونية متكامل",
+        description: "منصة تجارة إلكترونية إنتاجية بُنيت لتقليل فقدان السلة ومنح فرق الإدارة رؤية لحظية للمبيعات والمخزون. تضم مزامنة هجينة لسلة الزوار مع الحساب السحابي، ودعماً ثنائي اللغة (العربية والإنجليزية) بانتقالات عرض ثلاثية الأبعاد، ومحرك كوبونات خصم، ولوحة تقارير لمتابعة الإيرادات وحالة المخزون.",
         highlightsTitle: "أبرز المميزات التشغيلية والتقنية",
-        highlight1Title: "تجربة عميل سلسة ومحفزة للتحويل",
-        highlight1Desc: "نظام سلة هجين يدمج مشتريات الزائر تلقائياً بالسحابة فور تسجيل الدخول، مع تأثير حركي مرئي لإضافة المنتجات، وتتبع حي لمراحل الشحن السبعة.",
-        highlight2Title: "ذكاء أعمال وإدارة متقدمة",
-        highlight2Desc: "لوحة تحكم تفاعلية متقدمة لقياس المبيعات، أفضل 10 منتجات، الأقسام الأكثر ربحية، وسجل تدقيق شامل للمعاملات المالية.",
-        highlight3Title: "معمارية كود نظيفة وصارمة",
-        highlight3Desc: "مبني بأحدث معايير Angular 21 بنظام المكونات المستقلة والإشارات لواجهة فائقة الاستجابة، مدعوماً بخلفية Node.js و Express 5 مع قاعدة بيانات MongoDB ونظام حماية وتوثيق مشفر بـ JWT و Bcrypt وذاكرة تخزين مؤقت لتسريع الاستجابة.",
-        ctaQuote: "هل تبحث عن بنية تحتية برمجية قابلة للتوسع وتراعي أفضل الممارسات الهندسية؟ أدعوك لفحص الكود المصدري للمشروع على GitHub للتعرف على التنظيم المعماري للخدمات، إدارة الحالة التفاعلية، وتأمين المسارات الحساسة.",
+        highlight1Title: "متجر موجّه لإتمام الشراء",
+        highlight1Desc: "ترحيل تلقائي لسلة الزائر إلى الحساب السحابي عند تسجيل الدخول، مع تأكيد بصري للإضافة، وتصفية فورية متعددة المعايير، وتتبع حي لمراحل الشحن السبعة.",
+        highlight2Title: "لوحة تحليلات وإدارة مالية",
+        highlight2Desc: "تقارير تفاعلية لمتابعة إجمالي وصافي الإيرادات، وأفضل 10 منتجات مبيعاً، وحصة كل قسم من المبيعات، وسجل تدقيق شامل للمعاملات المالية.",
+        highlight3Title: "معمارية كود نظيفة ومعايير أمان",
+        highlight3Desc: "مبنية بـ Angular 21 (Standalone & Signals) و RxJS، ومدعومة بخلفية Node.js و Express 5 مع قاعدة بيانات MongoDB وتوثيق JWT وتشفير Bcrypt وذاكرة تخزين مؤقت وضمانات Soft-Delete.",
+        ctaQuote: "للاطلاع على تنظيم الخدمات، وإدارة الحالة التفاعلية، وتأمين المسارات البرمجية، يمكنك فحص مستودعات الواجهة الأمامية والخلفية على GitHub.",
         liveDemoBtn: "معاينة المتجر المباشر",
         sourceCodeBtn: "كود المشروع على GitHub",
         frontendRepoBtn: "كود الواجهة الأمامية",

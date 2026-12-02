@@ -4,6 +4,7 @@ import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { RevealCard } from '../RevealCard';
 import { GraduationCap, Award } from 'lucide-react';
+import { BidiText } from '../BidiText';
 
 export const Education: React.FC = () => {
   const { t, lang } = useAppStore();
@@ -39,9 +40,7 @@ export const Education: React.FC = () => {
             return (
               <RevealCard
                 key={item.id}
-                className={`group/edu flex flex-col items-center gap-6 hover:border-accent/50 transition-colors p-8 ${
-                  lang === 'ar' ? 'md:flex-row-reverse text-right' : 'md:flex-row md:items-start text-center md:text-left'
-                }`}
+                className="group/edu flex flex-col md:flex-row items-center md:items-start gap-6 hover:border-accent/50 transition-colors p-8 text-center md:text-start"
               >
                 {/* Icon with direct neon illumination via filter: drop-shadow on the SVG itself */}
                 <IconComp
@@ -49,10 +48,12 @@ export const Education: React.FC = () => {
                 />
                 <div className={`${lang === 'ar' ? 'arabic-text-fix' : ''}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
                   <h3 className="text-xl md:text-2xl font-bold text-primary mb-2">
-                    {item.title}
+                    <BidiText text={item.title} />
                   </h3>
                   {/* Added Slate-400 for structural hierarchy */}
-                  <p className="text-slate-400 dark:text-slate-400 font-medium">{item.subtitle}</p>
+                  <p className="text-slate-400 dark:text-slate-400 font-medium">
+                    <BidiText text={item.subtitle} />
+                  </p>
                 </div>
               </RevealCard>
             );

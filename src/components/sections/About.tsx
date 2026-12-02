@@ -9,6 +9,7 @@ import { RevealCard } from '../RevealCard';
 import aboutImg from '../../assets/about-image.png';
 import { Code2, Sparkle } from 'lucide-react';
 import { RevealInteractive } from '../RevealInteractive';
+import { BidiText } from '../BidiText';
 
 // ═══════════════════════════════════════════════════
 // ANIMATED ABOUT ME BADGE — Centered Header Badge
@@ -99,9 +100,9 @@ export const About: React.FC = () => {
           <AnimatedAboutBadge t={t} isRtl={isRtl} onClick={triggerShimmer} />
           
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mt-2">
-            <span className="text-accent">{lang === 'ar' ? 'تصميم وتطوير ' : 'Crafting '}</span>
+            <span className="text-accent">{lang === 'ar' ? 'تصميم وتطوير ' : 'Building '}</span>
             <span className="text-premium-gradient">
-              {lang === 'ar' ? 'تجارب رقمية مذهلة' : 'Digital Experiences'}
+              {lang === 'ar' ? 'تجارب رقمية متكاملة' : 'Digital Products'}
             </span>
           </h2>
         </div>
@@ -152,12 +153,12 @@ export const About: React.FC = () => {
           </div>
 
           {/* Bio Narrative Card on Right (Left in RTL) — aligned to image height on >=1024px */}
-          <div className={`lg:col-span-7 ${isRtl ? 'text-right' : 'text-left'} w-full flex flex-col justify-start`}>
+          <div className="lg:col-span-7 text-start w-full flex flex-col justify-start">
             <RevealCard 
               className="text-base sm:text-lg text-secondary leading-relaxed relative overflow-hidden group h-full flex flex-col justify-center"
             >
               {/* Subtle tech background icon */}
-              <div className={`absolute -top-12 ${isRtl ? 'left-0 transform -scale-x-100' : 'right-0'} p-10 opacity-10 group-hover:opacity-12 transition-opacity duration-700 pointer-events-none`}>
+              <div className="absolute -top-12 end-0 rtl:-scale-x-100 p-10 opacity-10 group-hover:opacity-12 transition-opacity duration-700 pointer-events-none">
                 <Code2 className="w-48 h-48 transform -rotate-12" />
               </div>
 
@@ -174,9 +175,9 @@ export const About: React.FC = () => {
                 />
               )}
 
-              <div className="relative z-10 p-6 sm:p-8 md:p-10 space-y-5 leading-relaxed">
+              <div className={`relative z-10 p-6 sm:p-8 md:p-10 space-y-5 leading-relaxed ${isRtl ? 'arabic-text-fix' : ''}`}>
                 {bioParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
+                  <p key={idx}><BidiText text={paragraph} /></p>
                 ))}
               </div>
             </RevealCard>
@@ -184,7 +185,7 @@ export const About: React.FC = () => {
 
           {/* Full-Width Continuation Row below Image on >=1024px — Core Technical Expertise */}
           {expertiseItems.length > 0 && (
-            <div className={`lg:col-span-12 ${isRtl ? 'text-right' : 'text-left'} w-full`}>
+            <div className="lg:col-span-12 text-start w-full">
               <RevealCard className="text-base sm:text-lg text-secondary leading-relaxed relative overflow-hidden group">
                 {/* Direction-Aware Shimmer Sweep */}
                 {isShimmering && (
@@ -199,27 +200,27 @@ export const About: React.FC = () => {
                   />
                 )}
 
-                <div className="relative z-10 p-6 sm:p-8 md:p-10">
-                  <h3 className="text-lg sm:text-xl font-bold text-primary mb-5 flex items-center gap-2.5">
+                <div className={`relative z-10 p-6 sm:p-8 md:p-10 ${isRtl ? 'arabic-text-fix' : ''}`}>
+                  <h3 className="text-lg sm:text-xl font-bold text-primary mb-5 flex items-center gap-3">
                     <span className="w-2 h-2 rounded-full bg-accent-cyan flex-shrink-0" />
-                    <span>{expertiseHeading}</span>
+                    <span><BidiText text={expertiseHeading} /></span>
                   </h3>
                   <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-4">
                     {expertiseItems.map((item, idx) => (
                       <li
                         key={idx}
-                        className={`flex items-start gap-2.5 text-sm sm:text-base leading-relaxed ${
+                        className={`flex items-start gap-3 text-sm sm:text-base leading-relaxed ${
                           expertiseItems.length % 2 === 1 && idx === expertiseItems.length - 1
                             ? 'lg:col-span-2'
                             : ''
                         }`}
                       >
-                        <span className="text-accent-cyan mt-1.5 flex-shrink-0 text-xs" aria-hidden="true">•</span>
+                        <span className="text-accent-cyan mt-2 flex-shrink-0 text-xs" aria-hidden="true">•</span>
                         <span>
                           {item.label && (
-                            <strong className="text-primary font-semibold">{item.label} </strong>
+                            <strong className="text-primary font-semibold"><BidiText text={item.label} /> </strong>
                           )}
-                          {item.detail}
+                          <BidiText text={item.detail} />
                         </span>
                       </li>
                     ))}

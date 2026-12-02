@@ -95,7 +95,7 @@ export const Typewriter: React.FC<TypewriterProps> = ({
     <span className={className} style={style}>
       {displayText}
       <span
-        className="inline-block w-[3px] sm:w-[4px] mx-[2px] animate-blink rounded-full"
+        className="inline-block w-1 mx-1 animate-blink rounded-full"
         style={{
           height: '1em',
           verticalAlign: 'middle',

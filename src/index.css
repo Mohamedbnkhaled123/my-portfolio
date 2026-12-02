@@ -277,6 +277,7 @@
      ═══════════════════════════════════════════════════ */
   .arabic-text-fix {
     line-height: 1.6 !important;
+    letter-spacing: 0 !important;
     padding-top: 0.1em;
     padding-bottom: 0.1em;
   }
@@ -305,6 +306,10 @@
 [dir="rtl"] body {
   line-height: 1.7;
   /* Relaxed default for Arabic script */
+}
+
+[dir="rtl"] :where(body, h1, h2, h3, h4, p, span, a, button, li, strong) {
+  letter-spacing: 0 !important;
 }
 
 [dir="rtl"] h1,

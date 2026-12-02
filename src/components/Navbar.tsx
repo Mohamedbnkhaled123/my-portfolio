@@ -128,9 +128,9 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <nav className="fixed w-full z-[100] top-0 left-0 border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#020617]/40 dark:bg-gradient-to-r dark:from-[rgba(6,182,212,0.15)] dark:via-[rgba(139,92,246,0.15)] dark:to-[rgba(217,70,239,0.15)] backdrop-blur-xl shadow-sm dark:shadow-none transition-all duration-300">
+    <nav className="fixed w-full z-[100] top-0 inset-x-0 border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#020617]/40 dark:bg-gradient-to-r dark:from-[rgba(6,182,212,0.15)] dark:via-[rgba(139,92,246,0.15)] dark:to-[rgba(217,70,239,0.15)] backdrop-blur-xl shadow-sm dark:shadow-none transition-all duration-300">
       {/* Top Accent Gradient Line */}
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-premium-gradient"></div>
+      <div className="absolute top-0 inset-x-0 w-full h-1 bg-premium-gradient"></div>
       {/* Ambient Top Glow (Dark Mode Only) */}
       <div className="absolute inset-0 hidden dark:block bg-gradient-to-b from-[rgba(139,92,246,0.1)] to-transparent pointer-events-none -z-10"></div>
       
@@ -139,8 +139,8 @@ export const Navbar: React.FC = () => {
           
           {/* ═══ LOGO ═══ */}
           <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => handleNavClick('hero')}>
-            <Image src="/Light-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left dark:hidden block" />
-            <Image src="/night-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left hidden dark:block" />
+            <Image src="/Light-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left rtl:origin-right dark:hidden block" />
+            <Image src="/night-logo.png" alt="Logo" width={140} height={50} className="h-9 sm:h-11 w-auto object-contain origin-left rtl:origin-right hidden dark:block" />
           </div>
 
           {/* ═══ DESKTOP NAV LINKS — visible from md (768px) ═══ */}
@@ -169,13 +169,13 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* ═══ ACTIONS (CV, Language, Theme) — visible from md (768px) ═══ */}
-          <div className="hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4 pl-2">
+          <div className="hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4 ps-2">
             {/* CV Download */}
             <RevealInteractive radiusClass="rounded-lg" className="light-teal-spotlight">
               <a
                 href="/Mohamed_Khaled_CV.pdf"
                 download="Mohamed_Khaled_CV.pdf"
-                className="flex items-center justify-center gap-2 px-3 lg:px-4 py-1.5 lg:py-2 text-[11px] lg:text-sm font-bold rounded-lg border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 hover:border-accent-cyan/70 hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] transition-all duration-300 w-full h-full cursor-pointer whitespace-nowrap"
+                className="flex items-center justify-center gap-2 px-3 lg:px-4 py-2 text-[11px] lg:text-sm font-bold rounded-lg border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 hover:border-accent-cyan/70 hover:shadow-[0_0_15px_rgb(var(--accent-cyan)_/_0.25)] transition-all duration-300 w-full h-full cursor-pointer whitespace-nowrap"
               >
                 <Download className="w-4 h-4 flex-shrink-0" />
                 <span suppressHydrationWarning className="inline">{t('nav.downloadCV')}</span>
@@ -195,7 +195,7 @@ export const Navbar: React.FC = () => {
               <a
                 href="/Mohamed_Khaled_CV.pdf"
                 download="Mohamed_Khaled_CV.pdf"
-                className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-[10px] min-[425px]:text-[11px] font-bold rounded-lg border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 hover:border-accent-cyan/70 transition-all duration-300 cursor-pointer whitespace-nowrap"
+                className="flex items-center justify-center gap-2 px-3 py-2 text-[11px] font-bold rounded-lg border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 hover:border-accent-cyan/70 transition-all duration-300 cursor-pointer whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5 flex-shrink-0" />
                 <span suppressHydrationWarning>{t('nav.downloadCV')}</span>
@@ -203,12 +203,12 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* Mobile Header Controls & Hamburger */}
-            <div className="flex items-center gap-2 ml-auto min-[376px]:ml-0 min-[376px]:flex-1 min-[376px]:justify-end">
+            <div className="flex items-center gap-2 ms-auto min-[376px]:ms-0 min-[376px]:flex-1 min-[376px]:justify-end">
               <HeaderControls isMobile={true} />
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle Navigation Menu"
-                className="text-secondary hover:text-primary p-1.5 cursor-pointer"
+                className="text-secondary hover:text-primary p-2 cursor-pointer"
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -237,7 +237,7 @@ export const Navbar: React.FC = () => {
                     type="button"
                     suppressHydrationWarning
                     onClick={() => handleNavClick(item.id)}
-                    className={`block w-full text-left px-3 py-2 rounded-md font-medium transition-colors cursor-pointer ${
+                    className={`block w-full text-start px-3 py-2 rounded-md font-medium transition-colors cursor-pointer ${
                       isActive
                         ? 'text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/30'
                         : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-transparent'
@@ -253,7 +253,7 @@ export const Navbar: React.FC = () => {
                 <a
                   href="/Mohamed_Khaled_CV.pdf"
                   download="Mohamed_Khaled_CV.pdf"
-                  className="flex items-center justify-center gap-2 w-full text-left px-3 py-2 rounded-md font-medium transition-colors border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 cursor-pointer"
+                  className="flex items-center justify-center gap-2 w-full text-start px-3 py-2 rounded-md font-medium transition-colors border border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span suppressHydrationWarning>{t('nav.downloadCV')}</span>

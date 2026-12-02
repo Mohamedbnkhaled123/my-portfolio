@@ -348,7 +348,7 @@ const SkillCard = ({ skill, isActive, onClick, isDark }: { skill: SkillData; isA
           <h3
             className="font-medium text-primary tracking-wide mx-auto w-full text-center block leading-tight transition-all duration-300"
             style={{
-              fontSize: '7.77cqw',
+              fontSize: 'clamp(11px, 7.77cqw, 18px)',
               textShadow: isActive && isDark
                 ? '0px 10px 15px rgba(0,0,0,0.9), 0px 4px 6px rgba(0,0,0,0.8)'
                 : 'none',

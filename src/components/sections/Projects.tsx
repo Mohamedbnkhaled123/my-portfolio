@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { m, AnimatePresence } from 'framer-motion';
+import { BidiText } from '../BidiText';
 
 interface ProjectData {
   key: 'parisClinic' | 'iqTest' | 'veloraBags';
@@ -221,12 +222,12 @@ const GitHubDropdownButton: React.FC<{
   }, []);
 
   return (
-    <div className="relative inline-block text-left" ref={containerRef}>
+    <div className="relative inline-block text-start" ref={containerRef}>
       {/* Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white/70 dark:bg-white/[0.05] border border-slate-300/80 dark:border-white/15 hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(0,251,255,0.2)] backdrop-blur-xl transition-all duration-300 cursor-pointer"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white/70 dark:bg-white/[0.05] border border-slate-300/80 dark:border-white/15 hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(0,251,255,0.2)] backdrop-blur-xl transition-all duration-300 cursor-pointer"
         aria-expanded={isOpen}
       >
         <FaGithub className="w-4 h-4 text-slate-700 dark:text-slate-200" />
@@ -244,7 +245,7 @@ const GitHubDropdownButton: React.FC<{
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute z-50 bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 right-0 rtl:right-auto rtl:left-0 min-w-[220px] rounded-2xl bg-white/95 dark:bg-[#070d1e]/95 border border-slate-200 dark:border-cyan-500/30 shadow-2xl p-2 backdrop-blur-2xl"
+            className="absolute z-50 bottom-full mb-2 sm:bottom-auto sm:top-full sm:mt-2 end-0 min-w-[220px] rounded-2xl bg-white/95 dark:bg-[#070d1e]/95 border border-slate-200 dark:border-cyan-500/30 shadow-2xl p-2 backdrop-blur-2xl"
           >
             {/* Item 1: Frontend Code */}
             <a
@@ -253,13 +254,13 @@ const GitHubDropdownButton: React.FC<{
               rel="noopener noreferrer"
               aria-label={`${t(`projects.${projectKey}.title`)} — ${t(`projects.${projectKey}.frontendRepoBtn`)}`}
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300 transition-all duration-200 group/item"
+              className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300 transition-all duration-200 group/item"
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 group-hover/item:scale-125 transition-transform" />
                 <span>{t(`projects.${projectKey}.frontendRepoBtn`)}</span>
               </div>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover/item:opacity-100 transition-opacity" />
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover/item:opacity-100 transition-opacity rtl:-scale-x-100" />
             </a>
 
             {/* Item 2: Backend Code */}
@@ -269,13 +270,13 @@ const GitHubDropdownButton: React.FC<{
               rel="noopener noreferrer"
               aria-label={`${t(`projects.${projectKey}.title`)} — ${t(`projects.${projectKey}.backendRepoBtn`)}`}
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-purple-500/10 hover:text-purple-600 dark:hover:text-purple-300 transition-all duration-200 group/item border-t border-slate-100 dark:border-white/5"
+              className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-purple-500/10 hover:text-purple-600 dark:hover:text-purple-300 transition-all duration-200 group/item border-t border-slate-100 dark:border-white/5"
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-purple-400 group-hover/item:scale-125 transition-transform" />
                 <span>{t(`projects.${projectKey}.backendRepoBtn`)}</span>
               </div>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover/item:opacity-100 transition-opacity" />
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover/item:opacity-100 transition-opacity rtl:-scale-x-100" />
             </a>
           </m.div>
         )}
@@ -309,10 +310,14 @@ const ProjectCard: React.FC<{ project: ProjectData; t: (path: string) => string 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} — ${t('projects.liveLabel')}`}
-              style={{ background: project.frameGradient }}
-              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl p-[1.5px] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              style={{
+                backgroundImage: project.frameGradient,
+                backgroundSize: '240% 240%',
+                animation: 'cyber-shimmer 6s linear infinite',
+              }}
+              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl p-[2px] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <div className="relative w-full h-full rounded-[14.5px] overflow-hidden bg-white dark:bg-[#070d1e]">
+              <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
@@ -325,23 +330,23 @@ const ProjectCard: React.FC<{ project: ProjectData; t: (path: string) => string 
             </a>
 
             <h3 className={`text-lg sm:text-xl font-semibold text-primary leading-snug transition-colors duration-200 group-hover/card:text-accent-cyan ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-              {title}
+              <BidiText text={title} />
             </h3>
           </div>
 
           <p className={`text-secondary mb-6 leading-relaxed text-sm ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-            {t(`projects.${project.key}.description`)}
+            <BidiText text={t(`projects.${project.key}.description`)} />
           </p>
 
           <div className="mb-6">
-            <p className={`text-xs font-medium text-secondary mb-2.5 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+            <p className={`text-xs font-medium text-secondary mb-3 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
               {t('projects.techStack')}
             </p>
             <ul className="flex flex-wrap gap-2">
               {project.tech.map((tItem, tIdx) => (
                 <li
                   key={tIdx}
-                  className="text-[11px] font-mono font-medium text-accent-cyan bg-accent-cyan/10 px-2.5 py-1 rounded-lg border border-accent-cyan/20 transition-colors duration-200 hover:bg-accent-cyan/15"
+                  className="text-[11px] font-mono font-medium text-accent-cyan bg-accent-cyan/10 px-3 py-1 rounded-lg border border-accent-cyan/20 transition-colors duration-200 hover:bg-accent-cyan/15"
                 >
                   {tItem}
                 </li>
@@ -418,7 +423,7 @@ const FlagshipProjectCard: React.FC<{
         {/* Project Title */}
         <h3 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-sky-400 to-purple-600 dark:from-cyan-300 dark:via-sky-200 dark:to-purple-300">
-            {t(`${prefix}.title`)}
+            <BidiText text={t(`${prefix}.title`)} />
           </span>
         </h3>
 
@@ -428,7 +433,7 @@ const FlagshipProjectCard: React.FC<{
           <div className="flex-1 min-w-0 relative p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-white/80 via-white/50 to-white/30 dark:from-white/[0.06] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.1] dark:border-t-white/[0.2] backdrop-blur-xl shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/[0.02] to-transparent pointer-events-none" />
             <p className={`text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-200 leading-relaxed relative z-10 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-              {t(`${prefix}.description`)}
+              <BidiText text={t(`${prefix}.description`)} />
             </p>
           </div>
 
@@ -439,8 +444,12 @@ const FlagshipProjectCard: React.FC<{
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t(`${prefix}.title`)} — ${t(`${prefix}.liveDemoBtn`)}`}
-              style={{ background: project.frameGradient }}
-              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl p-[2px] shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              style={{
+                backgroundImage: project.frameGradient,
+                backgroundSize: '240% 240%',
+                animation: 'cyber-shimmer 6s linear infinite',
+              }}
+              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl p-[2.5px] shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
                 <Image
@@ -468,14 +477,14 @@ const FlagshipProjectCard: React.FC<{
             <div className="group/item relative p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-white/70 via-white/40 to-white/20 dark:from-white/[0.05] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.08] dark:border-t-white/[0.16] hover:border-cyan-400/50 dark:hover:border-cyan-400/40 backdrop-blur-xl shadow-md dark:shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/[0.03] to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div>
-                <div className="flex items-center gap-2.5 mb-3 text-cyan-600 dark:text-cyan-300 font-bold text-sm sm:text-base">
+                <div className={`flex items-center gap-3 mb-3 text-cyan-600 dark:text-cyan-300 font-bold text-sm sm:text-base ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
                   <div className="p-2 rounded-xl bg-cyan-500/10 dark:bg-cyan-500/15 border border-cyan-400/25 text-cyan-500 dark:text-cyan-300 backdrop-blur-md">
                     <HighlightIcon1 className="w-4 h-4" />
                   </div>
-                  <span>{t(`${prefix}.highlight1Title`)}</span>
+                  <span><BidiText text={t(`${prefix}.highlight1Title`)} /></span>
                 </div>
                 <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-                  {t(`${prefix}.highlight1Desc`)}
+                  <BidiText text={t(`${prefix}.highlight1Desc`)} />
                 </p>
               </div>
             </div>
@@ -484,14 +493,14 @@ const FlagshipProjectCard: React.FC<{
             <div className="group/item relative p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-white/70 via-white/40 to-white/20 dark:from-white/[0.05] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.08] dark:border-t-white/[0.16] hover:border-purple-400/50 dark:hover:border-purple-400/40 backdrop-blur-xl shadow-md dark:shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-purple-400/[0.03] to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div>
-                <div className="flex items-center gap-2.5 mb-3 text-purple-600 dark:text-purple-300 font-bold text-sm sm:text-base">
+                <div className={`flex items-center gap-3 mb-3 text-purple-600 dark:text-purple-300 font-bold text-sm sm:text-base ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
                   <div className="p-2 rounded-xl bg-purple-500/10 dark:bg-purple-500/15 border border-purple-400/25 text-purple-500 dark:text-purple-400 backdrop-blur-md">
                     <HighlightIcon2 className="w-4 h-4" />
                   </div>
-                  <span>{t(`${prefix}.highlight2Title`)}</span>
+                  <span><BidiText text={t(`${prefix}.highlight2Title`)} /></span>
                 </div>
                 <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-                  {t(`${prefix}.highlight2Desc`)}
+                  <BidiText text={t(`${prefix}.highlight2Desc`)} />
                 </p>
               </div>
             </div>
@@ -500,14 +509,14 @@ const FlagshipProjectCard: React.FC<{
             <div className="group/item relative p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-white/70 via-white/40 to-white/20 dark:from-white/[0.05] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.08] dark:border-t-white/[0.16] hover:border-emerald-400/50 dark:hover:border-emerald-400/40 backdrop-blur-xl shadow-md dark:shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition-all duration-300 flex flex-col justify-between overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-emerald-400/[0.03] to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div>
-                <div className="flex items-center gap-2.5 mb-3 text-emerald-600 dark:text-emerald-300 font-bold text-sm sm:text-base">
+                <div className={`flex items-center gap-3 mb-3 text-emerald-600 dark:text-emerald-300 font-bold text-sm sm:text-base ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
                   <div className="p-2 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-400/25 text-emerald-500 dark:text-emerald-400 backdrop-blur-md">
                     <HighlightIcon3 className="w-4 h-4" />
                   </div>
-                  <span>{t(`${prefix}.highlight3Title`)}</span>
+                  <span><BidiText text={t(`${prefix}.highlight3Title`)} /></span>
                 </div>
                 <p className={`text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-                  {t(`${prefix}.highlight3Desc`)}
+                  <BidiText text={t(`${prefix}.highlight3Desc`)} />
                 </p>
               </div>
             </div>
@@ -525,7 +534,7 @@ const FlagshipProjectCard: React.FC<{
             {project.tech.map((tech, idx) => (
               <span 
                 key={idx}
-                className="text-[11px] sm:text-xs font-mono font-medium tracking-tight text-cyan-700 dark:text-cyan-300 bg-white/70 dark:bg-white/[0.04] border border-slate-300/80 dark:border-white/[0.1] backdrop-blur-md px-3 py-1.5 rounded-xl shadow-sm hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-200"
+                className="text-[11px] sm:text-xs font-mono font-medium tracking-tight text-cyan-700 dark:text-cyan-300 bg-white/70 dark:bg-white/[0.04] border border-slate-300/80 dark:border-white/[0.1] backdrop-blur-md px-3 py-2 rounded-xl shadow-sm hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-200"
               >
                 {tech}
               </span>
@@ -535,12 +544,12 @@ const FlagshipProjectCard: React.FC<{
 
         {/* Architecture & Recruiter Insight (Deep Glassy Note) */}
         <div className="relative rounded-2xl border border-slate-200/80 dark:border-white/[0.08] dark:border-t-white/[0.15] bg-gradient-to-b from-slate-100/80 to-slate-50/40 dark:from-[#030712]/80 dark:to-black/50 p-4 sm:p-5 mb-8 backdrop-blur-xl shadow-sm overflow-hidden">
-          <div className="flex items-start gap-3.5">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 flex-shrink-0 mt-0.5 backdrop-blur-md">
+          <div className="flex items-start gap-4">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 flex-shrink-0 mt-1 backdrop-blur-md">
               <Terminal className="w-4 h-4" />
             </div>
             <p className={`text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300/90 leading-relaxed italic ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-              &ldquo;{t(`${prefix}.ctaQuote`)}&rdquo;
+              &ldquo;<BidiText text={t(`${prefix}.ctaQuote`)} />&rdquo;
             </p>
           </div>
         </div>
@@ -553,11 +562,11 @@ const FlagshipProjectCard: React.FC<{
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${t(`${prefix}.title`)} — ${t(`${prefix}.liveDemoBtn`)}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl font-bold text-sm tracking-wide text-slate-900 bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-300 hover:from-cyan-300 hover:to-teal-200 shadow-[0_0_25px_rgba(0,251,255,0.4)] hover:shadow-[0_0_35px_rgba(0,251,255,0.65)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3 rounded-xl font-bold text-sm tracking-wide text-slate-900 bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-300 hover:from-cyan-300 hover:to-teal-200 shadow-[0_0_25px_rgba(0,251,255,0.4)] hover:shadow-[0_0_35px_rgba(0,251,255,0.65)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
           >
             <ExternalLink className="w-4 h-4 text-slate-900" />
             <span>{t(`${prefix}.liveDemoBtn`)}</span>
-            <ArrowUpRight className="w-4 h-4 text-slate-900 opacity-80" />
+            <ArrowUpRight className="w-4 h-4 text-slate-900 opacity-80 rtl:-scale-x-100" />
           </a>
 
           {/* Secondary Action: GitHub Code Dropdown */}
@@ -585,7 +594,7 @@ export const Projects: React.FC = () => {
       backendRepoUrl: 'https://github.com/Mohamedbnkhaled123/Spider-math-back-end',
       image: spiderMathImg,
       imageAlt: 'Spider Math — Multi-Curriculum Mathematics LMS',
-      frameGradient: 'linear-gradient(135deg, #eab308 0%, #7c3aed 50%, #d97706 100%)',
+      frameGradient: 'linear-gradient(135deg, #eab308 0%, #a855f7 28%, #5b21b6 50%, #a855f7 72%, #eab308 100%)',
       tech: [
         'Angular (Standalone, Signals, SSR/SSG)',
         'TypeScript',
@@ -609,7 +618,7 @@ export const Projects: React.FC = () => {
       backendRepoUrl: 'https://github.com/Mohamedbnkhaled123/back-end-E-commerce',
       image: shoproImg,
       imageAlt: 'shoPRO — Enterprise Full-Stack E-Commerce Ecosystem',
-      frameGradient: 'linear-gradient(135deg, #06b6d4 0%, #0f2b5b 52%, #38bdf8 100%)',
+      frameGradient: 'linear-gradient(135deg, #06b6d4 0%, #0ea5e9 28%, #0f2b5b 50%, #0ea5e9 72%, #06b6d4 100%)',
       tech: [
         'Angular 21 (Signals & Standalone)',
         'Node.js & Express 5',
@@ -633,7 +642,7 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://iq-test-online.vercel.app/',
       image: iqTestImg,
       imageAlt: 'IQ & Personality Assessment Platform Logo',
-      frameGradient: 'linear-gradient(135deg, #e2e8f0 0%, #64748b 50%, #cbd5e1 100%)',
+      frameGradient: 'linear-gradient(135deg, #f8fafc 0%, #64748b 30%, #0f172a 50%, #64748b 70%, #f8fafc 100%)',
     },
     {
       key: 'parisClinic',
@@ -642,7 +651,7 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://paris-clinic.vercel.app/',
       image: parisClinicImg,
       imageAlt: 'Paris Clinic Dental Care Logo',
-      frameGradient: 'linear-gradient(135deg, #1e3a8a 0%, #38bdf8 52%, #93c5fd 100%)',
+      frameGradient: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 28%, #7dd3fc 50%, #0284c7 72%, #1e3a8a 100%)',
     },
     {
       key: 'veloraBags',
@@ -651,7 +660,7 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://velora-bag.vercel.app/',
       image: veloraBagsImg,
       imageAlt: 'Velora Bags Store Logo',
-      frameGradient: 'linear-gradient(135deg, #9a7438 0%, #e8dfd7 50%, #6b4f2a 100%)',
+      frameGradient: 'linear-gradient(135deg, #b4833e 0%, #f3ebe2 30%, #6b4f2a 50%, #f3ebe2 70%, #b4833e 100%)',
     }
   ];
 
@@ -666,7 +675,7 @@ export const Projects: React.FC = () => {
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-premium-gradient mb-4 relative inline-block tracking-widest uppercase">
             {t('projects.title')}
-            <span className="absolute -bottom-4 left-0 w-full h-px bg-premium-gradient opacity-50" />
+            <span className="absolute -bottom-4 start-0 w-full h-px bg-premium-gradient opacity-50" />
           </h2>
         </div>
 
