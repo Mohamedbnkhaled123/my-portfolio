@@ -67,6 +67,8 @@ export const RevealInteractive: React.FC<RevealProps & React.HTMLAttributes<HTML
           style={{
             opacity: 'var(--reveal-hover-opacity, 0.8)',
             background: 'var(--gradient-border)',
+            backgroundSize: '200% auto',
+            animation: 'cyber-shimmer 8s linear infinite',
             maskImage: `radial-gradient(var(--reveal-radius, 50px) circle at var(--mouse-x) var(--mouse-y), white, transparent)`,
             WebkitMaskImage: `radial-gradient(var(--reveal-radius, 50px) circle at var(--mouse-x) var(--mouse-y), white, transparent)`,
           }}
@@ -79,6 +81,8 @@ export const RevealInteractive: React.FC<RevealProps & React.HTMLAttributes<HTML
         style={{
           opacity: isPulseActive ? 1 : 0,
           background: 'var(--gradient-border)',
+          backgroundSize: '200% auto',
+          animation: 'cyber-shimmer 8s linear infinite',
           zIndex: -2,
           transition: isPulseActive ? 'opacity 0.1s ease-out' : 'opacity 1s ease-out',
         }}

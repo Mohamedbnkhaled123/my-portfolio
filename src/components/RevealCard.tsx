@@ -87,6 +87,8 @@ export const RevealCard: React.FC<RevealCardProps> = ({
             opacity: 'calc(var(--reveal-hover-opacity, 0.65) * var(--proximity-peak, 1))',
             filter: 'brightness(var(--proximity-peak, 1))',
             background: 'var(--card-glow-border, var(--gradient-border))',
+            backgroundSize: '200% auto',
+            animation: 'cyber-shimmer 8s linear infinite',
             maskImage: `radial-gradient(var(--reveal-radius, 80px) circle at var(--mouse-x) var(--mouse-y), white, transparent)`,
             WebkitMaskImage: `radial-gradient(var(--reveal-radius, 80px) circle at var(--mouse-x) var(--mouse-y), white, transparent)`,
           }}
@@ -99,6 +101,8 @@ export const RevealCard: React.FC<RevealCardProps> = ({
         style={{
           opacity: isPulseActive ? 1 : 0,
           background: 'var(--card-glow-border, var(--gradient-border))',
+          backgroundSize: '200% auto',
+          animation: 'cyber-shimmer 8s linear infinite',
           zIndex: -2,
           transition: isPulseActive ? 'opacity 0.1s ease-out' : 'opacity 1s ease-out',
         }}
