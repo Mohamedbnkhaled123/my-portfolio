@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import Image from 'next/image';
 import { useAppStore } from '../../store/useAppStore';
-import { m, useMotionValue, useSpring, useTransform, useMotionTemplate, AnimatePresence } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform, useMotionTemplate, AnimatePresence, type MotionValue } from 'framer-motion';
 import profileImg from '../../assets/profile.jpg';
 import { RevealInteractive } from '../RevealInteractive';
 import { Typewriter } from '../Typewriter';
@@ -57,6 +57,8 @@ function lerp(value: number, inMin: number, inMax: number, outMin: number, outMa
   return outMin + t * (outMax - outMin);
 }
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 interface OrbitDimensions {
   profileSize: number;
   orbitRadius: number;
@@ -66,6 +68,7 @@ interface OrbitDimensions {
   repulsionDist: number;
   floatAmplitude: number;
   isSideBySide: boolean; // true when 2-column layout is active
+  hasMeasured: boolean;
 }
 
 /**
@@ -75,20 +78,24 @@ interface OrbitDimensions {
  * at 321px to toggle stacked vs side-by-side.
  */
 function useOrbitDimensions(): OrbitDimensions {
-  const [dims, setDims] = useState<OrbitDimensions>(() => computeDimensions(1024));
+  const [dims, setDims] = useState<OrbitDimensions>(() => ({
+    ...computeDimensions(1024),
+    hasMeasured: false,
+  }));
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     let rafId: number | null = null;
     const applyUpdate = () => {
       rafId = null;
       const next = computeDimensions(window.innerWidth);
       setDims((prev) =>
+        prev.hasMeasured &&
         prev.profileSize === next.profileSize &&
         prev.orbitRadius === next.orbitRadius &&
         prev.containerSize === next.containerSize &&
         prev.isSideBySide === next.isSideBySide
           ? prev
-          : next
+          : { ...next, hasMeasured: true }
       );
     };
 
@@ -109,7 +116,7 @@ function useOrbitDimensions(): OrbitDimensions {
   return dims;
 }
 
-function computeDimensions(vw: number): OrbitDimensions {
+function computeDimensions(vw: number): Omit<OrbitDimensions, 'hasMeasured'> {
   const isSideBySide = vw >= 321;
 
   // ── Profile Size ──
@@ -182,18 +189,28 @@ const OrbitSlot: React.FC<{
   cx: number;
   cy: number;
   angle: number;
-  repulsionSpring: any;
+  repulsionSpring: MotionValue<number>;
   pushDist: number;
+  visible: boolean;
   children: React.ReactNode;
-}> = ({ cx, cy, angle, repulsionSpring, pushDist, children }) => {
-  const x = useTransform(repulsionSpring, (v: number) => cx + v * Math.cos(angle) * pushDist);
-  const y = useTransform(repulsionSpring, (v: number) => cy + v * Math.sin(angle) * pushDist);
+}> = ({ cx, cy, angle, repulsionSpring, pushDist, visible, children }) => {
+  const pushDistRef = useRef(pushDist);
+  pushDistRef.current = pushDist;
+
+  const x = useTransform(repulsionSpring, (v: number) => v * Math.cos(angle) * pushDistRef.current);
+  const y = useTransform(repulsionSpring, (v: number) => v * Math.sin(angle) * pushDistRef.current);
 
   return (
     <m.div
       suppressHydrationWarning
-      className="absolute"
-      style={{ left: '50%', top: '50%', x, y, zIndex: 30 }}
+      className={`absolute transition-opacity duration-200 ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+      style={{
+        left: `calc(50% + ${cx}px)`,
+        top: `calc(50% + ${cy}px)`,
+        x,
+        y,
+        zIndex: 30,
+      }}
     >
       <div style={{ transform: 'translate(-50%, -50%)' }}>
         {children}
@@ -355,6 +372,7 @@ export const Hero: React.FC = () => {
     repulsionDist,
     floatAmplitude,
     isSideBySide,
+    hasMeasured,
   } = useOrbitDimensions();
 
   // ═══════════════════════════════════════════════════
@@ -566,10 +584,9 @@ export const Hero: React.FC = () => {
             <m.div
               ref={containerRef}
               suppressHydrationWarning
-              className="relative flex items-center justify-center"
+              className="relative flex items-center justify-center aspect-square"
               style={{
                 width: containerSize,
-                height: containerSize,
                 maxWidth: '100%',
                 transformOrigin: 'center center',
               }}
@@ -579,10 +596,10 @@ export const Hero: React.FC = () => {
               {/* Outer Glow Ring — Cyber-Noir ambient emission */}
               <m.div
                 suppressHydrationWarning
-                className="absolute rounded-full blur-xl z-0 pointer-events-none"
+                className="absolute rounded-full aspect-square blur-xl z-0 pointer-events-none"
                 style={{
                   width: profileSize + 40,
-                  height: profileSize + 40,
+                  maxWidth: '80%',
                   background: 'linear-gradient(135deg, #06b6d4, #8b5cf6, #d946ef)',
                   opacity: outerGlowOpacity,
                 }}
@@ -604,6 +621,7 @@ export const Hero: React.FC = () => {
                     angle={angle}
                     repulsionSpring={repulsionSpring}
                     pushDist={repulsionDist}
+                    visible={hasMeasured}
                   >
                     <StaticOrbitIcon item={item} index={idx} iconSize={iconSize} iconPadding={iconPadding} floatAmplitude={floatAmplitude} />
                   </OrbitSlot>
@@ -619,10 +637,10 @@ export const Hero: React.FC = () => {
                 ref={imageRef}
                 onMouseMove={handleImageMouseMove}
                 onClick={handleAssemblyClick}
-                className="relative aspect-square flex items-center justify-center z-10 group/profile pointer-events-auto rounded-full overflow-hidden cursor-pointer"
+                className="relative shrink-0 aspect-square flex items-center justify-center z-10 group/profile pointer-events-auto rounded-full overflow-hidden cursor-pointer"
                 style={{
                   width: profileSize,
-                  height: profileSize,
+                  maxWidth: '62%',
                   scale: assemblyScale,
                   clipPath: 'circle(50%)',
                   WebkitClipPath: 'circle(50%)',

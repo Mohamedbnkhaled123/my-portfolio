@@ -166,9 +166,21 @@ const themeInitScript = `
         });
       }
 
-      var savedTheme = localStorage.getItem('portfolio-theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+      var savedTheme = null;
+      var savedLang = null;
+      var rawPrefs = localStorage.getItem('app-preferences');
+      if (rawPrefs) {
+        var parsed = JSON.parse(rawPrefs);
+        if (parsed && parsed.state) {
+          savedTheme = parsed.state.theme || null;
+          savedLang = parsed.state.lang || parsed.state.language || null;
+        }
+      }
+
+      if (!savedTheme) {
+        savedTheme = localStorage.getItem('portfolio-theme');
+      }
+      var isDark = savedTheme ? savedTheme === 'dark' : true;
       if (isDark) {
         document.documentElement.classList.add('dark');
         document.documentElement.classList.remove('light');
@@ -177,13 +189,14 @@ const themeInitScript = `
         document.documentElement.classList.remove('dark');
       }
 
-      var savedLang = localStorage.getItem('portfolio-lang') || 'en';
+      if (!savedLang) {
+        savedLang = localStorage.getItem('portfolio-lang') || 'en';
+      }
       document.documentElement.lang = savedLang;
       document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
-      if (savedLang === 'ar') {
-        document.body ? document.body.classList.add('font-arabic') : null;
-      } else {
-        document.body ? document.body.classList.add('font-english') : null;
+      if (document.body) {
+        document.body.classList.toggle('font-arabic', savedLang === 'ar');
+        document.body.classList.toggle('font-english', savedLang !== 'ar');
       }
     } catch (e) {}
   })();
