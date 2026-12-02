@@ -70,6 +70,22 @@ export const About: React.FC = () => {
     setTimeout(() => setIsShimmering(false), 700);
   };
 
+  // Split narrative bio from Core Technical Expertise so the expertise block spans full width below the image on >=1024px
+  const sections = t('about.description').split('\n\n');
+  const bioParagraphs = sections.slice(0, -1);
+  const expertiseBlock = sections[sections.length - 1] ?? '';
+  const expertiseLines = expertiseBlock.split('\n').filter(Boolean);
+  const expertiseHeading = expertiseLines[0] ?? '';
+  const expertiseItems = expertiseLines.slice(1).map((line) => {
+    const cleaned = line.replace(/^•\s*/, '');
+    const colonIdx = cleaned.indexOf(':');
+    if (colonIdx === -1) return { label: '', detail: cleaned };
+    return {
+      label: cleaned.slice(0, colonIdx + 1),
+      detail: cleaned.slice(colonIdx + 1).trim(),
+    };
+  });
+
   return (
     <section id="about" className="py-12 sm:py-16 md:py-20 relative overflow-hidden scroll-mt-24 w-full">
       {/* Background Glow — Violet + Magenta depth layers */}
@@ -90,12 +106,12 @@ export const About: React.FC = () => {
           </h2>
         </div>
 
-        {/* ═══ SIDE-BY-SIDE CONTENT (IMAGE AND TEXT START AT THE TOP BASELINE) ═══ */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start z-10 relative">
+        {/* ═══ SIDE-BY-SIDE CONTENT (IMAGE + BIO) WITH FULL-WIDTH CONTINUATION BELOW IMAGE ON >=1024px ═══ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start lg:items-stretch z-10 relative">
           
           {/* Image Container on Left (Right in RTL) */}
-          <div className="lg:col-span-5 flex justify-center w-full">
-            <div className="relative group w-full max-w-sm sm:max-w-md">
+          <div className="lg:col-span-5 flex justify-center items-start w-full">
+            <div className="relative group w-full max-w-sm sm:max-w-md lg:max-w-none lg:h-full">
               {/* Outer Decorative Gradient Frame */}
               <div className="absolute -inset-1 bg-premium-gradient rounded-[2rem] blur-lg opacity-30 group-hover:opacity-70 transition duration-1000 -z-10"></div>
               
@@ -103,7 +119,7 @@ export const About: React.FC = () => {
               <div
                 ref={imageRef}
                 onMouseMove={handleImageMouseMove}
-                className="relative aspect-[3/4] sm:aspect-[4/5] w-full flex items-center justify-center z-10 group/about cursor-pointer rounded-[2rem] transition-shadow duration-500 hover:shadow-[0_0_40px_rgb(var(--accent-cyan)_/_0.3)]"
+                className="relative aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[440px] w-full flex items-center justify-center z-10 group/about cursor-pointer rounded-[2rem] transition-shadow duration-500 hover:shadow-[0_0_40px_rgb(var(--accent-cyan)_/_0.3)]"
                 style={{
                   '--mouse-x': `${imageMousePos.x}px`,
                   '--mouse-y': `${imageMousePos.y}px`,
@@ -135,10 +151,10 @@ export const About: React.FC = () => {
             </div>
           </div>
 
-          {/* Text Content on Right (Left in RTL) Starting at exact same top baseline */}
+          {/* Bio Narrative Card on Right (Left in RTL) — aligned to image height on >=1024px */}
           <div className={`lg:col-span-7 ${isRtl ? 'text-right' : 'text-left'} w-full flex flex-col justify-start`}>
             <RevealCard 
-              className="text-base sm:text-lg text-secondary leading-relaxed relative overflow-hidden group h-full"
+              className="text-base sm:text-lg text-secondary leading-relaxed relative overflow-hidden group h-full flex flex-col justify-center"
             >
               {/* Subtle tech background icon */}
               <div className={`absolute -top-12 ${isRtl ? 'left-0 transform -scale-x-100' : 'right-0'} p-10 opacity-10 group-hover:opacity-12 transition-opacity duration-700 pointer-events-none`}>
@@ -158,9 +174,60 @@ export const About: React.FC = () => {
                 />
               )}
 
-              <p className="relative z-10 p-6 sm:p-8 md:p-10 whitespace-pre-line leading-relaxed">{t('about.description')}</p>
+              <div className="relative z-10 p-6 sm:p-8 md:p-10 space-y-5 leading-relaxed">
+                {bioParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </RevealCard>
           </div>
+
+          {/* Full-Width Continuation Row below Image on >=1024px — Core Technical Expertise */}
+          {expertiseItems.length > 0 && (
+            <div className={`lg:col-span-12 ${isRtl ? 'text-right' : 'text-left'} w-full`}>
+              <RevealCard className="text-base sm:text-lg text-secondary leading-relaxed relative overflow-hidden group">
+                {/* Direction-Aware Shimmer Sweep */}
+                {isShimmering && (
+                  <m.div
+                    className="absolute inset-0 z-20 pointer-events-none"
+                    initial={{ x: isRtl ? '100%' : '-100%' }}
+                    animate={{ x: isRtl ? '-100%' : '100%' }}
+                    transition={{ duration: 0.7, ease: 'easeInOut' }}
+                    style={{
+                      background: `linear-gradient(${isRtl ? '-75deg' : '75deg'}, transparent 30%, rgba(6,182,212,0.12) 45%, rgba(139,92,246,0.18) 50%, rgba(217,70,239,0.12) 55%, transparent 70%)`,
+                    }}
+                  />
+                )}
+
+                <div className="relative z-10 p-6 sm:p-8 md:p-10">
+                  <h3 className="text-lg sm:text-xl font-bold text-primary mb-5 flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-accent-cyan flex-shrink-0" />
+                    <span>{expertiseHeading}</span>
+                  </h3>
+                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-4">
+                    {expertiseItems.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className={`flex items-start gap-2.5 text-sm sm:text-base leading-relaxed ${
+                          expertiseItems.length % 2 === 1 && idx === expertiseItems.length - 1
+                            ? 'lg:col-span-2'
+                            : ''
+                        }`}
+                      >
+                        <span className="text-accent-cyan mt-1.5 flex-shrink-0 text-xs" aria-hidden="true">•</span>
+                        <span>
+                          {item.label && (
+                            <strong className="text-primary font-semibold">{item.label} </strong>
+                          )}
+                          {item.detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </RevealCard>
+            </div>
+          )}
 
         </div>
       </div>
