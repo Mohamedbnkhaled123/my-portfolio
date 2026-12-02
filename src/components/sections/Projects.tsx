@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Image, { type StaticImageData } from 'next/image';
 import { useAppStore } from '../../store/useAppStore';
 import { RevealCard } from '../RevealCard';
+import spiderMathImg from '../../assets/spider-math.jpg';
+import shoproImg from '../../assets/shopro.png';
 import { 
   ExternalLink, 
   Sparkle, 
@@ -30,6 +33,8 @@ interface FlagshipProjectData {
   liveUrl: string;
   frontendRepoUrl: string;
   backendRepoUrl: string;
+  image: StaticImageData;
+  imageAlt: string;
   tech: string[];
   highlightIcons: [React.ElementType, React.ElementType, React.ElementType];
 }
@@ -295,19 +300,47 @@ const FlagshipProjectCard: React.FC<{
           </div>
         </div>
 
-        {/* Project Title */}
-        <h3 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-6 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-sky-400 to-purple-600 dark:from-cyan-300 dark:via-sky-200 dark:to-purple-300">
-            {t(`${prefix}.title`)}
-          </span>
-        </h3>
+        {/* Header + Overview + Side Square Brand Showcase (Option 1) */}
+        <div className="flex flex-col-reverse lg:flex-row lg:items-center gap-6 lg:gap-8 mb-8">
+          {/* Main Column: Title + Overview Description */}
+          <div className="flex-1 min-w-0">
+            {/* Project Title */}
+            <h3 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-sky-400 to-purple-600 dark:from-cyan-300 dark:via-sky-200 dark:to-purple-300">
+                {t(`${prefix}.title`)}
+              </span>
+            </h3>
 
-        {/* 1. Project Overview Description (Glassy Card) */}
-        <div className="relative p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-white/80 via-white/50 to-white/30 dark:from-white/[0.06] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.1] dark:border-t-white/[0.2] backdrop-blur-xl shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] mb-8 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/[0.02] to-transparent pointer-events-none" />
-          <p className={`text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-200 leading-relaxed relative z-10 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-            {t(`${prefix}.description`)}
-          </p>
+            {/* 1. Project Overview Description (Glassy Card) */}
+            <div className="relative p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-white/80 via-white/50 to-white/30 dark:from-white/[0.06] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.1] dark:border-t-white/[0.2] backdrop-blur-xl shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/[0.02] to-transparent pointer-events-none" />
+              <p className={`text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-200 leading-relaxed relative z-10 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+                {t(`${prefix}.description`)}
+              </p>
+            </div>
+          </div>
+
+          {/* Side Column: Uncropped 1:1 Brand Artwork Showcase */}
+          <div className="flex-shrink-0 mx-auto lg:mx-0">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t(`${prefix}.title`)} — ${t(`${prefix}.liveDemoBtn`)}`}
+              className="group/preview relative block w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 aspect-square rounded-2xl p-[2px] bg-gradient-to-br from-cyan-400/60 via-purple-500/50 to-fuchsia-500/60 shadow-[0_10px_35px_rgba(0,0,0,0.16)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.6)] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_32px_rgba(0,251,255,0.3)]"
+            >
+              <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 192px, (max-width: 1024px) 208px, 224px"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-500 group-hover/preview:scale-105"
+                />
+              </div>
+            </a>
+          </div>
         </div>
 
         {/* Operational & Technical Highlights Grid (3 Frosted Glassy Cards) */}
@@ -437,6 +470,8 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://spider-math.com',
       frontendRepoUrl: 'https://github.com/Mohamedbnkhaled123/Spider-math-front-end',
       backendRepoUrl: 'https://github.com/Mohamedbnkhaled123/Spider-math-back-end',
+      image: spiderMathImg,
+      imageAlt: 'Spider Math — Multi-Curriculum Mathematics LMS',
       tech: [
         'Angular (Standalone, Signals, SSR/SSG)',
         'TypeScript',
@@ -446,7 +481,7 @@ export const Projects: React.FC = () => {
         'Desmos Graphing Calculator',
         'Node.js & Express',
         'MongoDB & Mongoose',
-        'Google Gemini AI',
+        'AI Question Extraction',
         'Cloudinary',
         'Web Push Notifications',
         'JWT & Device-Bound Auth'
@@ -458,6 +493,8 @@ export const Projects: React.FC = () => {
       liveUrl: 'https://customer-demo-e-commerce.vercel.app/',
       frontendRepoUrl: 'https://github.com/Mohamedbnkhaled123/Front-end-e-commerce',
       backendRepoUrl: 'https://github.com/Mohamedbnkhaled123/back-end-E-commerce',
+      image: shoproImg,
+      imageAlt: 'shoPRO — Enterprise Full-Stack E-Commerce Ecosystem',
       tech: [
         'Angular 21 (Signals & Standalone)',
         'Node.js & Express 5',
