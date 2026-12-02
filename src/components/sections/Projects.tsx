@@ -6,6 +6,9 @@ import { useAppStore } from '../../store/useAppStore';
 import { RevealCard } from '../RevealCard';
 import spiderMathImg from '../../assets/spider-math.jpg';
 import shoproImg from '../../assets/shopro.png';
+import iqTestImg from '../../assets/iq-test.png';
+import parisClinicImg from '../../assets/paris-clinic.png';
+import veloraBagsImg from '../../assets/velora-bags.png';
 import { 
   ExternalLink, 
   Sparkle, 
@@ -19,13 +22,16 @@ import {
   Calculator
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
-import { m, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 interface ProjectData {
-  key: string;
+  key: 'parisClinic' | 'iqTest' | 'veloraBags';
   tech: string[];
   githubUrl: string;
+  backendGithubUrl?: string;
   liveUrl: string;
+  image: StaticImageData;
+  imageAlt: string;
 }
 
 interface FlagshipProjectData {
@@ -74,7 +80,7 @@ const TwinStarIcon: React.FC<{ isHovered?: boolean }> = ({ isHovered = false }) 
 };
 
 // ═══════════════════════════════════════════════════
-// TIERED PROJECT LINK — Matches Hero Orbit Icon Logic
+// TIERED PROJECT LINK — Quiet Chrome Direct Action
 // ═══════════════════════════════════════════════════
 const TieredProjectLink: React.FC<{
   href: string;
@@ -84,20 +90,109 @@ const TieredProjectLink: React.FC<{
   brandColor: string;
 }> = ({ href, icon: Icon, label, ariaLabel, brandColor }) => {
   return (
-    <m.a
+    <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className={`flex items-center gap-2 text-secondary transition-colors duration-300 ${
+      className={`inline-flex items-center gap-2 text-secondary text-xs font-medium transition-colors duration-200 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
         brandColor === '#00FBFF' ? 'hover:text-accent-cyan' : 'hover:text-[#d946ef]'
       }`}
     >
-      <Icon className="w-5 h-5" />
-      <span className="text-xs font-bold tracking-wider">{label}</span>
-    </m.a>
+      <Icon className="w-4 h-4 shrink-0" />
+      <span>{label}</span>
+    </a>
+  );
+};
+
+// ═══════════════════════════════════════════════════
+// COMPACT DUAL-REPO DROPDOWN — For Secondary Full-Stack Cards
+// ═══════════════════════════════════════════════════
+const CompactSourceDropdown: React.FC<{
+  projectTitle: string;
+  frontendUrl: string;
+  backendUrl: string;
+  sourceLabel: string;
+  frontendLabel: string;
+  backendLabel: string;
+}> = ({ projectTitle, frontendUrl, backendUrl, sourceLabel, frontendLabel, backendLabel }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-label={`${projectTitle} — ${sourceLabel}`}
+        className="inline-flex items-center gap-1.5 text-secondary hover:text-[#d946ef] text-xs font-medium transition-colors duration-200 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+      >
+        <FaGithub className="w-4 h-4 shrink-0" />
+        <span>{sourceLabel}</span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#d946ef]' : ''}`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <m.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="absolute z-50 bottom-full mb-2 end-0 min-w-[196px] rounded-xl bg-white/95 dark:bg-[#070d1e]/95 border border-slate-200 dark:border-white/15 shadow-xl p-1.5 backdrop-blur-xl"
+          >
+            <a
+              href={frontendUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${projectTitle} — ${frontendLabel}`}
+              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors duration-150"
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                <span>{frontendLabel}</span>
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+            </a>
+            <a
+              href={backendUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${projectTitle} — ${backendLabel}`}
+              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-purple-500/10 hover:text-purple-600 dark:hover:text-purple-300 transition-colors duration-150 border-t border-slate-100 dark:border-white/5"
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                <span>{backendLabel}</span>
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+            </a>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
@@ -188,56 +283,62 @@ const GitHubDropdownButton: React.FC<{
 };
 
 // ═══════════════════════════════════════════════════
-// SECONDARY PROJECT CARD
+// SECONDARY PROJECT CARD — Unslopped Craft & Brand Showcase
 // ═══════════════════════════════════════════════════
-const ProjectCard: React.FC<{ project: ProjectData; t: any }> = ({ project, t }) => {
+const ProjectCard: React.FC<{ project: ProjectData; t: (path: string) => string }> = ({ project, t }) => {
   const { lang } = useAppStore();
-  const rawProximity = useMotionValue(0);
-  const hoverSpring = useSpring(rawProximity, { stiffness: 300, damping: 25, mass: 0.5 });
-  const cardScale = useTransform(hoverSpring, [0, 1], [1, 1.05]);
-
-  const handleCardClick = () => {
-    rawProximity.set(1);
-    setTimeout(() => {
-      rawProximity.set(0);
-      window.open(project.liveUrl, "_blank", "noopener,noreferrer");
-    }, 800);
-  };
+  const title = t(`projects.${project.key}.title`);
 
   return (
-    <m.div
-      style={{ scale: cardScale }}
-      onClick={handleCardClick}
-      className="group/card flex flex-col no-underline flex-grow-0 flex-shrink-0 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.333rem)] max-w-md lg:max-w-none cursor-pointer"
-    >
-      <RevealCard 
-        className="flex flex-col h-full p-6 transition-colors duration-500 group-hover/card:border-[#00FBFF]/40"
+    <div className="group/card flex flex-col flex-grow-0 flex-shrink-0 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.333rem)] max-w-md lg:max-w-none">
+      <RevealCard
+        className="flex flex-col h-full p-6 !cursor-default border border-slate-200/80 dark:border-white/[0.08] transition-colors duration-300 group-hover/card:border-cyan-400/40"
         style={{
           '--card-glow-border': '#00FBFF',
-          '--spotlight-core': 'rgba(0, 251, 255, 0.3)',
-          '--spotlight-fade': 'rgba(0, 251, 255, 0.05)',
+          '--spotlight-core': 'rgba(0, 251, 255, 0.22)',
+          '--spotlight-fade': 'rgba(0, 251, 255, 0.04)',
         } as React.CSSProperties}
       >
-        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover/card:opacity-20 transition-opacity duration-700 overflow-hidden rounded-[inherit]">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-cyan/30 to-transparent h-20 w-full animate-scanline" />
-        </div>
+        <div className="flex-1 flex flex-col">
+          {/* Header Row: Uncropped 1:1 Brand Artwork + Title */}
+          <div className="flex items-center gap-4 mb-5">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${title} — ${t('projects.liveLabel')}`}
+              className="group/thumb relative shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square rounded-2xl p-[1.5px] bg-gradient-to-br from-cyan-400/50 via-purple-500/40 to-fuchsia-500/50 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-white dark:bg-[#070d1e]">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="72px"
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+            </a>
 
-        <div className="flex-1 relative overflow-visible">
-          <h3 className={`text-2xl font-bold text-accent mb-3 group-hover/card:text-accent-cyan transition-colors duration-300 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-            {t(`projects.${project.key}.title`)}
-          </h3>
-          
-          <p className={`text-secondary mb-6 leading-relaxed relative z-10 text-sm sm:text-base ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+            <h3 className={`text-lg sm:text-xl font-semibold text-primary leading-snug transition-colors duration-200 group-hover/card:text-accent-cyan ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+              {title}
+            </h3>
+          </div>
+
+          <p className={`text-secondary mb-6 leading-relaxed text-sm ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
             {t(`projects.${project.key}.description`)}
           </p>
 
-          <div className="mb-6 relative z-10 overflow-visible">
-            <p className="text-xs font-semibold text-accent mb-2.5 opacity-80 tracking-wider">{t('projects.techStack')}:</p>
-            <ul className="flex flex-wrap gap-2 overflow-visible">
+          <div className="mb-6">
+            <p className={`text-xs font-medium text-secondary mb-2.5 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+              {t('projects.techStack')}
+            </p>
+            <ul className="flex flex-wrap gap-2">
               {project.tech.map((tItem, tIdx) => (
-                <li 
-                  key={tIdx} 
-                  className="text-[10px] font-mono font-semibold tracking-tight text-accent-cyan bg-accent-cyan/10 px-2.5 py-1 rounded-md border border-accent-cyan/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-cyan/20 hover:drop-shadow-[0_0_8px_rgb(var(--accent-cyan)_/_0.6)]"
+                <li
+                  key={tIdx}
+                  className="text-[11px] font-mono font-medium text-accent-cyan bg-accent-cyan/10 px-2.5 py-1 rounded-lg border border-accent-cyan/20 transition-colors duration-200 hover:bg-accent-cyan/15"
                 >
                   {tItem}
                 </li>
@@ -245,25 +346,36 @@ const ProjectCard: React.FC<{ project: ProjectData; t: any }> = ({ project, t })
             </ul>
           </div>
         </div>
-        
-        <div className="flex items-center justify-between mt-auto pt-5 border-t border-black/10 dark:border-white/5 w-full relative z-20">
-          <TieredProjectLink 
-            href={project.liveUrl} 
-            icon={ExternalLink} 
-            label="Live" 
-            ariaLabel={`${t(`projects.${project.key}.title`)} — Live Demo`}
-            brandColor="#00FBFF" 
+
+        <div className="flex items-center justify-between gap-4 mt-auto pt-4 border-t border-black/10 dark:border-white/10 w-full relative z-20">
+          <TieredProjectLink
+            href={project.liveUrl}
+            icon={ExternalLink}
+            label={t('projects.liveLabel')}
+            ariaLabel={`${title} — ${t('projects.liveLabel')}`}
+            brandColor="#00FBFF"
           />
-          <TieredProjectLink 
-            href={project.githubUrl} 
-            icon={FaGithub} 
-            label="Source" 
-            ariaLabel={`${t(`projects.${project.key}.title`)} — Source Code`}
-            brandColor="#d946ef" 
-          />
+          {project.backendGithubUrl ? (
+            <CompactSourceDropdown
+              projectTitle={title}
+              frontendUrl={project.githubUrl}
+              backendUrl={project.backendGithubUrl}
+              sourceLabel={t('projects.sourceLabel')}
+              frontendLabel={t('projects.frontendRepo')}
+              backendLabel={t('projects.backendRepo')}
+            />
+          ) : (
+            <TieredProjectLink
+              href={project.githubUrl}
+              icon={FaGithub}
+              label={t('projects.sourceLabel')}
+              ariaLabel={`${title} — ${t('projects.sourceLabel')}`}
+              brandColor="#d946ef"
+            />
+          )}
         </div>
       </RevealCard>
-    </m.div>
+    </div>
   );
 };
 
@@ -300,24 +412,21 @@ const FlagshipProjectCard: React.FC<{
           </div>
         </div>
 
-        {/* Header + Overview + Side Square Brand Showcase (Option 1) */}
-        <div className="flex flex-col-reverse lg:flex-row lg:items-center gap-6 lg:gap-8 mb-8">
-          {/* Main Column: Title + Overview Description */}
-          <div className="flex-1 min-w-0">
-            {/* Project Title */}
-            <h3 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-sky-400 to-purple-600 dark:from-cyan-300 dark:via-sky-200 dark:to-purple-300">
-                {t(`${prefix}.title`)}
-              </span>
-            </h3>
+        {/* Project Title */}
+        <h3 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-sky-400 to-purple-600 dark:from-cyan-300 dark:via-sky-200 dark:to-purple-300">
+            {t(`${prefix}.title`)}
+          </span>
+        </h3>
 
-            {/* 1. Project Overview Description (Glassy Card) */}
-            <div className="relative p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-white/80 via-white/50 to-white/30 dark:from-white/[0.06] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.1] dark:border-t-white/[0.2] backdrop-blur-xl shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/[0.02] to-transparent pointer-events-none" />
-              <p className={`text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-200 leading-relaxed relative z-10 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
-                {t(`${prefix}.description`)}
-              </p>
-            </div>
+        {/* Overview Description + Top-Aligned Side Square Brand Showcase */}
+        <div className="flex flex-col-reverse lg:flex-row lg:items-start gap-6 lg:gap-8 mb-8">
+          {/* 1. Project Overview Description (Glassy Card) */}
+          <div className="flex-1 min-w-0 relative p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-white/80 via-white/50 to-white/30 dark:from-white/[0.06] dark:via-white/[0.02] dark:to-transparent border border-slate-200/80 dark:border-white/[0.1] dark:border-t-white/[0.2] backdrop-blur-xl shadow-lg dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-cyan-400/[0.02] to-transparent pointer-events-none" />
+            <p className={`text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-200 leading-relaxed relative z-10 ${lang === 'ar' ? 'arabic-text-fix' : ''}`}>
+              {t(`${prefix}.description`)}
+            </p>
           </div>
 
           {/* Side Column: Uncropped 1:1 Brand Artwork Showcase */}
@@ -511,22 +620,29 @@ export const Projects: React.FC = () => {
 
   const projectsData: ProjectData[] = [
     {
+      key: 'iqTest',
+      tech: ['Angular 21', 'TypeScript', 'Node.js & Express', 'MongoDB', 'JWT & Helmet', 'Zod', 'AI Analysis'],
+      githubUrl: 'https://github.com/Mohamedbnkhaled123/IQ-test_front',
+      backendGithubUrl: 'https://github.com/Mohamedbnkhaled123/IQ-test-back',
+      liveUrl: 'https://iq-test-online.vercel.app/',
+      image: iqTestImg,
+      imageAlt: 'IQ & Personality Assessment Platform Logo',
+    },
+    {
       key: 'parisClinic',
       tech: ['React', 'Firebase', 'Tailwind CSS', 'Cloud Firestore'],
       githubUrl: 'https://github.com/Mohamedbnkhaled123/react-firebase-clinic-system',
       liveUrl: 'https://paris-clinic.vercel.app/',
-    },
-    {
-      key: 'eShop',
-      tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Server Components'],
-      githubUrl: 'https://github.com/Mohamedbnkhaled123/E-commerce-React-Next.js',
-      liveUrl: 'https://electronice-ecommerce-alpha.vercel.app/',
+      image: parisClinicImg,
+      imageAlt: 'Paris Clinic Dental Care Logo',
     },
     {
       key: 'veloraBags',
       tech: ['React', 'Firebase', 'Zustand', 'Context API'],
       githubUrl: 'https://github.com/Mohamedbnkhaled123/E-commerce-firebase-React-system',
       liveUrl: 'https://velora-bag.vercel.app/',
+      image: veloraBagsImg,
+      imageAlt: 'Velora Bags Store Logo',
     }
   ];
 

@@ -67,12 +67,16 @@ export type Dictionary = {
       title: string;
       description: string;
     };
-    eShop: {
+    iqTest: {
       title: string;
       description: string;
     };
     features: string;
     techStack: string;
+    liveLabel: string;
+    sourceLabel: string;
+    frontendRepo: string;
+    backendRepo: string;
   };
   education: {
     title: string;
@@ -197,18 +201,22 @@ Core Technical Expertise:
       },
       parisClinic: {
         title: "Paris Clinic System — Patient Booking Platform",
-        description: "A real-world management system for an active dental clinic to automate reservations and eliminate front-desk bottlenecks, featuring Cloud Firestore onSnapshot listeners and atomic transactions to prevent double-booking."
+        description: "Production booking platform for an active dental clinic automating patient appointments and eliminating front-desk bottlenecks via Cloud Firestore onSnapshot listeners and atomic transactions to prevent double-booking."
       },
-      eShop: {
-        title: "E-Shop Electronics Marketplace",
-        description: "High-performance electronics marketplace built for scale with modern Next.js 15 Server Components, TypeScript, and responsive styling."
+      iqTest: {
+        title: "IQ & Personality Assessment Platform",
+        description: "Full-stack assessment platform running a 4-stage progressive IQ exam and instant 10-trait personality analysis with AI-assisted report generation, payment verification, training worksheets, courses, and an admin panel built on Angular 21, Express, MongoDB, Zod, and JWT."
       },
       veloraBags: {
         title: "Velora Bags Store",
-        description: "Premium e-commerce experience for luxury goods with real-time inventory management, search, and Zustand state synchronization."
+        description: "Full-featured e-commerce storefront for handcrafted bags with real-time inventory tracking, live product search, and Zustand state synchronization backed by Firebase."
       },
       features: "Features",
-      techStack: "Tech Stack"
+      techStack: "Tech Stack",
+      liveLabel: "Live",
+      sourceLabel: "Source",
+      frontendRepo: "Frontend Code",
+      backendRepo: "Backend Code"
     },
     education: {
       title: "Education & Certifications",
@@ -331,18 +339,22 @@ Core Technical Expertise:
       },
       parisClinic: {
         title: "نظام عيادة باريس — منصة حجز المرضى",
-        description: "منصة طبية واقعية لإدارة عيادة أسنان وأتمتة الحجوزات مع منع التعارض والتكرار في المواعيد باستخدام Cloud Firestore onSnapshot والمعاملات الذرية."
+        description: "منصة طبية إنتاجية لإدارة عيادة أسنان وأتمتة الحجوزات ومنع التعارض والتكرار في المواعيد عبر Cloud Firestore onSnapshot والمعاملات الذرية."
       },
-      eShop: {
-        title: "إي-شوب للإلكترونيات",
-        description: "سوق إلكتروني متقدم للإلكترونيات مصمم للأداء العالي باستخدام تقنيات Next.js الحديثة ومكونات الخادم."
+      iqTest: {
+        title: "منصة اختبار الذكاء وتحليل الشخصية",
+        description: "منصة تقييم متكاملة تدير اختبار ذكاء متدرج عبر 4 مراحل وتحليلاً فورياً لـ 10 صفات شخصية بالذكاء الاصطناعي، مع التحقق من الدفع، ومكتبة شيتات تدريبية وكورسات، ولوحة إدارة مبنية بـ Angular 21 و Express و MongoDB و Zod و JWT."
       },
       veloraBags: {
         title: "متجر فيلورا للحقائب",
-        description: "متجر إلكتروني فاخر لتسوق الحقائب مع إدارة لحظية للمخزون والطلبات ومزامنة الحالة عبر Zustand."
+        description: "متجر إلكتروني متكامل للحقائب مع إدارة لحظية للمخزون والطلبات، وبحث فوري، ومزامنة للحالة عبر Zustand و Firebase."
       },
       features: "المميزات",
-      techStack: "التقنيات المستخدمة"
+      techStack: "التقنيات المستخدمة",
+      liveLabel: "المعاينة",
+      sourceLabel: "الكود",
+      frontendRepo: "كود الواجهة الأمامية",
+      backendRepo: "كود الواجهة الخلفية"
     },
     education: {
       title: "التعليم والشهادات",
